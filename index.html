@@ -809,8 +809,15 @@ const PROSPECTS = [{"rank": 1, "tier": "Tier 1 (80+)", "name": "Catamaran", "sco
 
 const STORAGE_KEY = "eix_lp_outreach_v1";
 const CLOUD_CONFIG_KEY = "eix_lp_firebase_cfg_v1";
-// Optional: paste your firebaseConfig here (and push to GitHub) so every browser/device auto-connects without manual setup
-const DEFAULT_FIREBASE_CONFIG = null;
+// Auto-connect to Ei(x) Firebase Firestore across all devices
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDAVTDdZcE2btEqQE3nz6_nNYVadoTLmwg",
+  authDomain: "eix-lp-outreach.firebaseapp.com",
+  projectId: "eix-lp-outreach",
+  storageBucket: "eix-lp-outreach.firebasestorage.app",
+  messagingSenderId: "484899419591",
+  appId: "1:484899419591:web:2b939c3fc32444507115e2"
+};
 const DEFAULT_FIRESTORE_DOC_ID = "eix_fund_i";
 const STATUSES = ["To Contact", "Sent", "Follow-Up Due", "Replied", "Meeting Booked", "Passed"];
 
