@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LP Outreach Tracker — Ei(x) Venture Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --ink: #111827;
+    --ink-2: #374151;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --blue: #1D4ED8;
+    --blue-dark: #1E40AF;
+    --blue-soft: #EFF6FF;
+    --green: #059669;
+    --green-soft: #ECFDF5;
+    --amber: #D97706;
+    --amber-soft: #FFFBEB;
+    --purple: #7C3AED;
+    --purple-soft: #F5F3FF;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Header */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wordmark {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .wordmark .blue-i { color: var(--blue); font-weight: 600; }
+  .wordmark .paren { color: var(--muted); }
+  .brand-divider { width: 1px; height: 28px; background: var(--border); }
+  .brand-meta { display: flex; flex-direction: column; }
+  .brand-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .today-pill {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #BFDBFE;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover { background: #F3F4F6; }
+  .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-success {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .btn-success:hover { background: #047857; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+
+  /* Main Container */
+  main {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 22px 24px 60px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: #E5E7EB;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-fill.done { background: var(--green); }
+
+  /* Tabs & Controls */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tabs {
+    display: inline-flex;
+    background: #E5E7EB;
+    padding: 3px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+  .tab {
+    border: none;
+    background: transparent;
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--surface);
+    color: var(--blue);
+    box-shadow: var(--shadow);
+  }
+  .schedule-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+  .schedule-controls label { color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .schedule-controls input, .schedule-controls select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  /* Day Navigator */
+  .day-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+  .day-title-group h2 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .day-title-group p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .day-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  /* Daily Target Cards */
+  .cards-list { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+  }
+  .card.status-sent { border-left-color: var(--green); }
+  .card.status-followup { border-left-color: var(--amber); }
+  .card.status-replied, .card.status-meeting { border-left-color: var(--purple); }
+  .card.status-passed { border-left-color: #9CA3AF; opacity: 0.72; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rank-badge {
+    background: var(--ink);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .fo-name {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .score-pill {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tier-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .tier-1 { background: var(--green-soft); color: #065F46; }
+  .tier-2 { background: var(--blue-soft); color: var(--blue-dark); }
+  .tier-3 { background: var(--amber-soft); color: #92400E; }
+
+  .card-meta {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    background: #F9FAFB;
+    border-radius: 8px;
+    border: 1px solid #F3F4F6;
+  }
+  @media (max-width: 800px) { .card-meta { grid-template-columns: 1fr; } }
+  .meta-block strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .hook-box {
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1E3A8A;
+    margin-bottom: 14px;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid #F3F4F6;
+  }
+  .contact-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #F3F4F6;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .chip:hover { background: #E5E7EB; }
+  .card-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select.status-select {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--surface);
+  }
+  .log-stamp {
+    font-size: 11.5px;
+    color: var(--green);
+    font-weight: 600;
+  }
+  .notes-inline {
+    width: 100%;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--ink);
+    background: #FCFCFD;
+  }
+
+  /* Table View */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    background: var(--surface);
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .filter-bar input { flex: 1; min-width: 220px; }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 11px 12px;
+    background: #F9FAFB;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: top;
+  }
+  tr:hover td { background: #F9FAFB; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.52);
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    padding: 22px 24px;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-header h3 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 20px;
+  }
+  .template-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tpl-tab {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #F9FAFB;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tpl-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .field-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 10px 0 4px;
+  }
+  .modal input[type="text"], .modal textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .modal textarea { min-height: 220px; resize: vertical; }
+  .modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .sender-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #F9FAFB;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 80;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="wordmark">E<span class="blue-i">i</span><span class="paren">(</span>x<span class="paren">)</span></div>
+      <div class="brand-divider"></div>
+      <div class="brand-meta">
+        <span class="brand-title">LP Fundraising Outreach Tracker</span>
+        <span class="brand-sub">Exponential Integration Venture Capital • SEBI Cat I AIF (Deep-Tech)</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="today-pill" id="liveTodayBadge"></span>
+      <button class="btn btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-sm" onclick="openSenderModal()">⚙ Sender Info</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- KPI Strip -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Selected Day Quota</div>
+      <div class="kpi-value" id="kpiDayQuota">0 / 5</div>
+      <div class="progress-track"><div class="progress-fill" id="kpiDayBar" style="width:0%"></div></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Contacted</div>
+      <div class="kpi-value" id="kpiSent">0</div>
+      <div class="kpi-sub" id="kpiSentSub">of 137 qualified FOs</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Replies &amp; Meetings</div>
+      <div class="kpi-value" id="kpiPositive">0</div>
+      <div class="kpi-sub" id="kpiReplyRate">0% response rate</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Follow-Ups Due</div>
+      <div class="kpi-value" id="kpiFollowup">0</div>
+      <div class="kpi-sub">Flagged for next touch</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tier 1 Coverage</div>
+      <div class="kpi-value" id="kpiTier1">0 / 39</div>
+      <div class="kpi-sub">Anchor / 80+ score LPs</div>
+    </div>
+  </section>
+
+  <!-- Tabs & Cadence Controls -->
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" id="tabDaily" onclick="switchView('daily')">📅 Daily 5-Target Queue</button>
+      <button class="tab" id="tabAll" onclick="switchView('all')">📋 Full Pipeline (137)</button>
+      <button class="tab" id="tabLog" onclick="switchView('log')">✅ Outreach Activity Log</button>
+    </div>
+    <div class="schedule-controls">
+      <label>Start Date: <input type="date" id="startDateInput" onchange="updateScheduleSettings()" /></label>
+      <label>Targets / Day:
+        <select id="perDayInput" onchange="updateScheduleSettings()">
+          <option value="3">3 / day</option>
+          <option value="5" selected>5 / day</option>
+          <option value="8">8 / day</option>
+          <option value="10">10 / day</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="weekdaysOnlyInput" checked onchange="updateScheduleSettings()" /> Mon–Fri only</label>
+    </div>
+  </div>
+
+  <!-- VIEW 1: DAILY QUEUE -->
+  <section id="viewDaily">
+    <div class="day-banner">
+      <div class="day-title-group">
+        <h2 id="dayHeading">Day 1 — Monday, Dec 14, 2026</h2>
+        <p id="daySubheading">Ranks 1–5 • Tier 1 Priority Family Offices</p>
+      </div>
+      <div class="day-nav">
+        <button class="btn btn-sm" onclick="changeDay(-1)">← Prev Day</button>
+        <select id="dayPicker" onchange="selectDay(parseInt(this.value))" style="padding:6px 10px;border:1px solid var(--border);border-radius:7px;font-size:12.5px;"></select>
+        <button class="btn btn-sm" onclick="goToTodayDay()">Today</button>
+        <button class="btn btn-sm" onclick="changeDay(1)">Next Day →</button>
+      </div>
+    </div>
+    <div class="cards-list" id="dailyCards"></div>
+  </section>
+
+  <!-- VIEW 2: FULL PIPELINE -->
+  <section id="viewAll" class="hidden">
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search family office, decision-maker, city, thesis..." oninput="renderAllTable()" />
+      <select id="tierFilter" onchange="renderAllTable()">
+        <option value="all">All Tiers</option>
+        <option value="Tier 1 (80+)">Tier 1 (80+)</option>
+        <option value="Tier 2 (65-79)">Tier 2 (65–79)</option>
+        <option value="Tier 3 (50-64)">Tier 3 (50–64)</option>
+      </select>
+      <select id="statusFilter" onchange="renderAllTable()">
+        <option value="all">All Statuses</option>
+        <option value="To Contact">To Contact</option>
+        <option value="Sent">Sent</option>
+        <option value="Follow-Up Due">Follow-Up Due</option>
+        <option value="Replied">Replied</option>
+        <option value="Meeting Booked">Meeting Booked</option>
+        <option value="Passed">Passed</option>
+      </select>
+      <select id="channelFilter" onchange="renderAllTable()">
+        <option value="all">All Channels</option>
+        <option value="email">Has Direct Email</option>
+        <option value="linkedin">LinkedIn Only</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Day &amp; Date</th>
+            <th>Rank / FO</th>
+            <th>Score</th>
+            <th>Decision-Maker</th>
+            <th>Contacts</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="allTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 3: ACTIVITY LOG -->
+  <section id="viewLog" class="hidden">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Outreach Date &amp; Day</th>
+            <th>Rank &amp; Family Office</th>
+            <th>Decision-Maker</th>
+            <th>Channel</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- TEMPLATE / COMPOSE MODAL -->
+<div class="modal-backdrop" id="composeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="modalTitle">Ei(x) Outreach Template</h3>
+        <div id="modalSubtitle" style="font-size:12.5px;color:var(--muted);margin-top:2px;"></div>
+      </div>
+      <button class="btn btn-sm" onclick="closeComposeModal()">✕ Close</button>
+    </div>
+
+    <div class="template-tabs">
+      <button class="tpl-tab active" id="tplEmail" onclick="setTemplateMode('email')">✉ Cold Email</button>
+      <button class="tpl-tab" id="tplLinkedin" onclick="setTemplateMode('linkedin')">in LinkedIn Note</button>
+      <button class="tpl-tab" id="tplFollowup" onclick="setTemplateMode('followup')">🔁 Day +4 Follow-Up</button>
+    </div>
+
+    <div id="subjectWrap">
+      <label class="field-label">Subject Line</label>
+      <input type="text" id="tplSubject" />
+    </div>
+
+    <label class="field-label">Message Body (Editable)</label>
+    <textarea id="tplBody"></textarea>
+
+    <div class="modal-footer">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="copyTemplate()">📋 Copy Message</button>
+        <a class="btn btn-sm" id="mailtoBtn" href="#" target="_blank">✉ Open in Email Client</a>
+        <a class="btn btn-sm" id="modalLiBtn" href="#" target="_blank">in Open LinkedIn</a>
+      </div>
+      <button class="btn btn-success btn-sm" onclick="markSentFromModal()">✓ Mark Sent Today</button>
+    </div>
+  </div>
+</div>
+
+<!-- SENDER SETTINGS MODAL -->
+<div class="modal-backdrop" id="senderModal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-header">
+      <h3>Sender Signature Settings</h3>
+      <button class="btn btn-sm" onclick="closeSenderModal()">✕</button>
+    </div>
+    <label class="field-label">Your Name</label>
+    <input type="text" id="senderNameInput" placeholder="e.g., Ramesh G" />
+    <label class="field-label">Title</label>
+    <input type="text" id="senderTitleInput" placeholder="e.g., Managing Partner, Ei(x) Venture Capital" />
+    <label class="field-label">Email / Phone / Website</label>
+    <input type="text" id="senderContactInput" placeholder="e.g., investorrelations@exiv.vc" />
+    <div class="modal-footer">
+      <button class="btn btn-sm" onclick="closeSenderModal()">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="saveSenderSettings()">Save Signature</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROSPECTS = [{"rank": 1, "tier": "Tier 1 (80+)", "name": "Catamaran", "score": 99, "dt": 35, "lp": 29, "cap": 20, "acc": 15, "location": "Bengaluru, India", "origin": "N.R. Narayana Murthy (Infosys Co-Founder); multi-stage tech, VC, PE & strategic partnerships", "evidence": "Explicitly invests across venture capital, private equity & strategic partnerships; Infosys deep engineering/IT legacy", "dm": "Ranganath M. (Chairman)", "firstName": "Ranganath", "email": "ranganath@catamaranventures.com", "emailLabel": "ranganath@catamaranventures.com", "phone": "", "linkedin": "https://www.linkedin.com/in/ranganath-m-4ab87124", "linkedinLabel": "https://www.linkedin.com/in/ranganath-m-4ab87124", "hook": "As Infosys co-founder's SFO backing India's next wave of foundational tech, Catamaran is an ideal anchor LP for Ei(x)'s Seed-to-Pre-Series A semiconductor, AI, and robotics fund."}, {"rank": 2, "tier": "Tier 1 (80+)", "name": "Patni Financial Advisors", "score": 96, "dt": 33, "lp": 29, "cap": 19, "acc": 15, "location": "Mumbai, India", "origin": "Patni Family (Patni Computer Systems); diversified SFO + institutional tech VC", "evidence": "MD Arihant Patni is Partner at Ideaspring Capital (early-stage enterprise/deep-tech VC), Nirvana Ventures & Waterfield Advisors", "dm": "Arihant Patni (Managing Director)", "firstName": "Arihant", "email": "arihant.patni@patniadvisors.com", "emailLabel": "arihant.patni@patniadvisors.com", "phone": "+91-2222822621", "linkedin": "https://www.linkedin.com/in/arihantpatni", "linkedinLabel": "https://www.linkedin.com/in/arihantpatni", "hook": "Given Arihant Patni's direct leadership at Ideaspring Capital and Patni's deep enterprise-tech roots, Ei(x)'s Category I AIF offers complementary Seed-to-Pre-Series A exposure in Indian hardware, AI, and defense."}, {"rank": 3, "tier": "Tier 1 (80+)", "name": "Nadathur", "score": 95, "dt": 34, "lp": 26, "cap": 20, "acc": 15, "location": "Bengaluru, India", "origin": "N.S. Raghavan (Infosys Co-Founder; ex-ABB, Murugappa); multi-asset & life-cycle investor", "evidence": "Infosys co-founder SFO investing across asset classes & lifecycles; CEO Sriram Chakravarti (ex-Infosys, AT&T, Ohio State MS, Kellogg MBA)", "dm": "Sriram Chakravarti (CEO)", "firstName": "Sriram", "email": "sriram@nadathur.com", "emailLabel": "sriram@nadathur.com", "phone": "+91-8066709900", "linkedin": "https://linkedin.com/in/sriram-chakravarti-b46b9a", "linkedinLabel": "https://linkedin.com/in/sriram-chakravarti-b46b9a", "hook": "Nadathur's deep engineering heritage from Infosys and ABB makes Ei(x)'s Seed-to-Pre-Series A deep-tech AIF a natural fit for backing India's next generation of IP-led AI, semiconductor, and robotics startups."}, {"rank": 4, "tier": "Tier 1 (80+)", "name": "NSFO", "score": 95, "dt": 32, "lp": 28, "cap": 20, "acc": 15, "location": "Mumbai, India", "origin": "Narotam Sekhsaria Family (Ambuja Cements / ACC); fundamental public & private markets", "evidence": "Explicitly invests across venture capital & private equity with long-term fundamental mandate; industrial manufacturing wealth", "dm": "Darshan Engineer (Co-CEO & CIO)", "firstName": "Darshan", "email": "darshan@sekhsaria.com", "emailLabel": "darshan@sekhsaria.com", "phone": "+91-2267503500", "linkedin": "https://linkedin.com/in/darshan-engineer-82b0215", "linkedinLabel": "https://linkedin.com/in/darshan-engineer-82b0215", "hook": "NSFO's patient, fundamental capital from industrial manufacturing pairs naturally with Ei(x)'s Seed-to-Pre-Series A Category I AIF backing India's sovereign semiconductor, robotics, and aerospace builders."}, {"rank": 5, "tier": "Tier 1 (80+)", "name": "Ajay Piramal SFO", "score": 95, "dt": 32, "lp": 28, "cap": 20, "acc": 15, "location": "Mumbai, India", "origin": "Ajay Piramal (Chairman, Piramal Enterprises); pharma/life sciences & tech investor", "evidence": "Explicitly acts as an Anchor Investor in Montane Ventures (VC fund) investing in technology & consumer startups; Piramal pharma/biotech wealth", "dm": "Ajay Piramal (Founder)", "firstName": "Ajay", "email": "ajay.piramal@piramal.com", "emailLabel": "ajay.piramal@piramal.com", "phone": "", "linkedin": "https://linkedin.com/in/ajaypiramal", "linkedinLabel": "https://linkedin.com/in/ajaypiramal", "hook": "Given your track record as an anchor LP in Montane Ventures and Piramal's life-sciences DNA, Ei(x)'s Category I AIF offers an institutional anchor opportunity in Indian biotech, AI, and deep-tech."}, {"rank": 6, "tier": "Tier 1 (80+)", "name": "Desai Ventures", "score": 94, "dt": 33, "lp": 30, "cap": 16, "acc": 15, "location": "Ahmedabad, India", "origin": "Dr. Mayur Desai; Climate Tech & frontier-tech Pre-Seed/Seed SFO", "evidence": "Explicitly tagged 'Limited Partners > Single Family Offices' & 'Captive VC'; Partner Abhi Desai (Ki Hydrogen, ex-EDF Renewables); Shaival Desai (ex-Orios VP)", "dm": "Abhi Desai (Partner)", "firstName": "Abhi", "email": "abhi@desaiventures.io", "emailLabel": "abhi@desaiventures.io", "phone": "", "linkedin": "https://linkedin.com/in/abhishekmdesai", "linkedinLabel": "https://linkedin.com/in/abhishekmdesai", "hook": "With Desai Ventures already active as an LP and early-stage climate/hydrogen investor, Ei(x)'s deep-tech AIF aligns directly with your thesis across R&D-heavy industrial and frontier technologies."}, {"rank": 7, "tier": "Tier 1 (80+)", "name": "RAAY Global Investments", "score": 93, "dt": 32, "lp": 28, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "Amit Patni Group (Patni Computer Systems); SFO, angel & VC fund investments", "evidence": "Amit Patni is Partner at Ideaspring Capital & Director at Campden Family Connect; backed Waterfield Advisors & early-stage startups", "dm": "Amit Patni (Founder & Managing Director)", "firstName": "Amit", "email": "amit@raayinvestments.com", "emailLabel": "amit@raayinvestments.com", "phone": "+91-226742380812", "linkedin": "https://www.linkedin.com/in/patniamit", "linkedinLabel": "https://www.linkedin.com/in/patniamit", "hook": "Building on RAAY Global's early-stage venture track record and Amit Patni's role at Ideaspring Capital, Ei(x) provides dedicated institutional access to India's emerging deep-tech and defense founders."}, {"rank": 8, "tier": "Tier 1 (80+)", "name": "Survam Partners", "score": 92, "dt": 34, "lp": 24, "cap": 19, "acc": 15, "location": "Delhi, India", "origin": "Suman Kant Munjal (Chairman, Rockman Industries, Rockman Advanced Composites, Hero Electronix)", "evidence": "Captive VC SFO backed by Hero/Rockman advanced composites & electronics manufacturing; Partner Akshay Munjal (Hero Vired, BML Munjal Univ)", "dm": "Akshay Munjal (Partner)", "firstName": "Akshay", "email": "amunjal@survam.com", "emailLabel": "amunjal@survam.com", "phone": "", "linkedin": "https://linkedin.com/in/akshay-munjal-5316467a", "linkedinLabel": "https://linkedin.com/in/akshay-munjal-5316467a", "hook": "With Rockman Advanced Composites and Hero Electronix at the core of your industrial footprint, Ei(x)'s deep-tech AIF directly complements your strategic exposure to Indian semiconductors, robotics, and aerospace."}, {"rank": 9, "tier": "Tier 1 (80+)", "name": "Hunch Ventures", "score": 89, "dt": 32, "lp": 24, "cap": 18, "acc": 15, "location": "Delhi / Gurugram, India", "origin": "Karanpal Singh (Co-Founder Blade India, Hunch Mobility); multi-stage captive VC SFO", "evidence": "Explicitly invests in air mobility, B2B SaaS & sustainable supply chains; active early-stage VC & Circle of Angels co-founder", "dm": "Karanpal Singh (Co-Founder)", "firstName": "Karanpal", "email": "karan@hunchventures.com", "emailLabel": "karan@hunchventures.com", "phone": "", "linkedin": "https://www.linkedin.com/in/karanpal-singh-5707645a", "linkedinLabel": "https://www.linkedin.com/in/karanpal-singh-5707645a", "hook": "Hunch Ventures' hands-on thesis in air mobility and B2B tech aligns closely with Ei(x)'s focus on Indian aerospace, robotics, and AI ventures at the Seed-to-Pre-Series A inflection point."}, {"rank": 10, "tier": "Tier 1 (80+)", "name": "Inoventures", "score": 89, "dt": 32, "lp": 23, "cap": 19, "acc": 15, "location": "Mumbai, India", "origin": "Manish Choksi (Vice Chairman & CIO, Asian Paints; Operating Partner, Playbook Partners)", "evidence": "Explicitly invests in artificial intelligence, data & analytics, and tech-enabled private enterprises; Playbook Partners VC/PE role", "dm": "Manish Choksi (Founder & CIO)", "firstName": "Manish", "email": "manish.choksi@asianpaints.com", "emailLabel": "manish.choksi@asianpaints.com", "phone": "+91-2266973707", "linkedin": "https://linkedin.com/in/manishchoksi", "linkedinLabel": "https://linkedin.com/in/manishchoksi", "hook": "Given Manish Choksi's dual lens across Asian Paints' industrial scale and AI/analytics investing at Inoventures, Ei(x)'s deep-tech AIF offers curated Seed-to-Pre-Series A access to Indian AI and robotics."}, {"rank": 11, "tier": "Tier 1 (80+)", "name": "Yukti Securities", "score": 89, "dt": 31, "lp": 28, "cap": 15, "acc": 15, "location": "Delhi, India", "origin": "Chand Family (Rohitasava Chand, IIT Delhi, ex-CEO AxisCades Engineering Technologies)", "evidence": "Explicitly tagged 'Limited Partners > Single Family Offices' & 'Captive VC'; seed/early-stage investor (Veeba, Sula, KiwiTech); Ashish Chand (Nueva Capital)", "dm": "Ashish Chand (Executive Director)", "firstName": "Ashish", "email": "ashish.c@yukti.in", "emailLabel": "ashish.c@yukti.in", "phone": "", "linkedin": "https://linkedin.com/in/ashish-c-9853b8", "linkedinLabel": "https://linkedin.com/in/ashish-c-9853b8", "hook": "Combining Rohitasava Chand's AxisCades engineering legacy with Yukti's active LP and seed-stage VC mandate, Ei(x) offers high-conviction early-stage exposure to Indian aerospace, defense, and AI startups."}, {"rank": 12, "tier": "Tier 1 (80+)", "name": "SUN Group Global", "score": 88, "dt": 34, "lp": 19, "cap": 20, "acc": 15, "location": "Gurugram, India", "origin": "Khemka Family (Nand, Uday & Shiv Khemka); SUN Mobility, green infrastructure & asset management", "evidence": "Uday Khemka is Co-Founder & Vice Chairman of SUN Mobility (EV/clean-tech hardware); invests in asset management & green infra", "dm": "Uday Khemka (Vice Chairman & Owner)", "firstName": "Uday", "email": "ukhemka@sungroup-global.com", "emailLabel": "ukhemka@sungroup-global.com", "phone": "", "linkedin": "https://linkedin.com/in/uday-khemka-031b42", "linkedinLabel": "https://linkedin.com/in/uday-khemka-031b42", "hook": "With Uday Khemka's pioneering work in EV hardware at SUN Mobility and SUN Group's global asset-management mandate, Ei(x)'s deep-tech AIF is a strong fit for backing India's frontier hardware and AI founders."}, {"rank": 13, "tier": "Tier 1 (80+)", "name": "Reddy Ventures", "score": 88, "dt": 33, "lp": 21, "cap": 19, "acc": 15, "location": "Hyderabad, India", "origin": "G.V. Sanjay Reddy (GVK Power & Infra, Aragen Life Sciences, Excelra) & Keshav Reddy (Founder, Equal AI)", "evidence": "Promoter wealth spans aerospace/airports (ex-MIAL), biotech/CRO (Aragen, Excelra) & AI (Equal AI, MIT MBA)", "dm": "Sanjay G V Reddy (Co-Founder & Chairman)", "firstName": "Sanjay", "email": "sanjay@reddy.co.in", "emailLabel": "sanjay@reddy.co.in", "phone": "", "linkedin": "https://linkedin.com/in/gvsanjayreddy", "linkedinLabel": "https://linkedin.com/in/gvsanjayreddy", "hook": "Spanning Aragen Life Sciences, GVK infrastructure, and Keshav Reddy's Equal AI, Reddy Ventures' domain DNA maps 1-to-1 onto Ei(x)'s Indian biotech, AI, and aerospace deep-tech fund."}, {"rank": 14, "tier": "Tier 1 (80+)", "name": "Alpha Capital", "score": 88, "dt": 27, "lp": 29, "cap": 19, "acc": 13, "location": "Mumbai, India", "origin": "Boutique Multi-Family Office (Mohandas Pai on leadership/board; Vishal & Nikhil Ootam)", "evidence": "Mohandas Pai is Chairman of 3one4 Capital & Aarin Capital, Co-Founder/Advisor Exfinity Venture Partners, Board of Governors NIIF", "dm": "Vishal Ramesh Ootam (Co-Founder)", "firstName": "Vishal", "email": "vishal@alphacapital.in", "emailLabel": "vishal@alphacapital.in", "phone": "+91-12442460368", "linkedin": "https://linkedin.com/in/mohandaspai", "linkedinLabel": "Mohandas Pai: https://linkedin.com/in/mohandaspai", "hook": "With Alpha Capital's deep connectivity to India's top VC ecosystems (3one4, Exfinity, Aarin), Ei(x)'s SEBI Cat I AIF offers your UHNWI clients differentiated Seed-to-Pre-Series A deep-tech alpha."}, {"rank": 15, "tier": "Tier 1 (80+)", "name": "Artha India Ventures", "score": 88, "dt": 26, "lp": 29, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "Damani Family (Artha Group / Artha Energy Resources); captive VC & SFO", "evidence": "Anirudh Damani is Managing Partner of Artha Venture Fund (SEBI Cat I AIF micro-VC); active early-stage VC & energy investor", "dm": "Anirudh A Damani (Director)", "firstName": "Anirudh", "email": "ad@artha.ventures", "emailLabel": "ad@artha.ventures", "phone": "+91-2261048900", "linkedin": "https://linkedin.com/in/showmedamani", "linkedinLabel": "https://linkedin.com/in/showmedamani", "hook": "As one of India's most active early-stage family-office VCs via Artha Venture Fund, Artha India Ventures is uniquely positioned to co-invest or anchor Ei(x)'s dedicated deep-tech Seed-to-Pre-Series A AIF."}, {"rank": 16, "tier": "Tier 1 (80+)", "name": "Sunil Kant Munjal's Family Office", "score": 87, "dt": 34, "lp": 24, "cap": 19, "acc": 10, "location": "Delhi, India", "origin": "Sunil Kant Munjal (Chairman, Hero Enterprise); industrial conglomerate & captive VC SFO", "evidence": "Explicitly invests in 3D bioprinting, biomaterials, healthcare & deep-tech startups via captive VC SFO", "dm": "Sunil Kant Munjal (Founder)", "firstName": "Sunil", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/sunil-kant-munjal-555994199", "linkedinLabel": "https://linkedin.com/in/sunil-kant-munjal-555994199", "hook": "Your direct bets in 3D bioprinting and biomaterials highlight an unmatched appetite for scientific IP—making Ei(x)'s Seed-to-Pre-Series A biotech, robotics, and deep-tech AIF a natural LP extension."}, {"rank": 17, "tier": "Tier 1 (80+)", "name": "Saascorp", "score": 87, "dt": 34, "lp": 22, "cap": 16, "acc": 15, "location": "Mumbai, India", "origin": "Apurva B. Shah (Co-Founder, Veeda Clinical Research / Veeda Lifesciences)", "evidence": "Explicitly invests in 'deep tech, fintech, saas'; biotech/clinical research promoter wealth", "dm": "Apurva B Shah (Founder & Director)", "firstName": "Apurva", "email": "abs@saascorp.in", "emailLabel": "abs@saascorp.in", "phone": "", "linkedin": "https://www.linkedin.com/in/apurva-b-shah-2a75954", "linkedinLabel": "https://www.linkedin.com/in/apurva-b-shah-2a75954", "hook": "With Veeda Lifesciences roots and an explicit deep-tech investment mandate, Saascorp is a natural LP partner for Ei(x)'s Seed-to-Pre-Series A fund spanning biotech, AI, and frontier hardware."}, {"rank": 18, "tier": "Tier 1 (80+)", "name": "Apar Industries Family Offices", "score": 87, "dt": 32, "lp": 22, "cap": 18, "acc": 15, "location": "India", "origin": "Desai Family (Kushal & Chaitanya Desai, Apar Industries — electrical conductors, cables & specialty oils)", "evidence": "Explicitly invests in early-stage Indian companies; MD Kushal Desai (Moore School of Electrical Engineering, Wharton)", "dm": "Chaitanya Desai (Managing Director)", "firstName": "Chaitanya", "email": "chaitanya.desai@apar.com", "emailLabel": "chaitanya.desai@apar.com", "phone": "", "linkedin": "https://linkedin.com/in/chaitanya-desai-4aab37", "linkedinLabel": "https://linkedin.com/in/chaitanya-desai-4aab37", "hook": "With Apar Industries' electrical engineering manufacturing core and active early-stage Indian investing, Ei(x)'s AIF provides structured exposure to Indian semiconductors, robotics, and industrial AI."}, {"rank": 19, "tier": "Tier 1 (80+)", "name": "Udyat Ventures", "score": 86, "dt": 30, "lp": 26, "cap": 15, "acc": 15, "location": "Noida, India", "origin": "Harsh & Rahul Gupta (ex-Indian Air Gases, VectorCapital); Seed-to-Pre-Series A Micro-VC SFO", "evidence": "Explicitly invests in Seed to Pre-Series A startups ($500K–$1.5M cheques) across B2B SaaS, AR-VR, Healthtech & Climate Tech; COO Animesh Vijayvargiya (ex-Altius Ventures)", "dm": "Animesh Vijayvargiya (Chief Operating Officer)", "firstName": "Animesh", "email": "animesh@udyatventures.com", "emailLabel": "animesh@udyatventures.com", "phone": "", "linkedin": "https://linkedin.com/in/animesh-vijayvargiya-b439393b", "linkedinLabel": "https://linkedin.com/in/animesh-vijayvargiya-b439393b", "hook": "Udyat Ventures' exact Seed-to-Pre-Series A stage focus across climate, healthtech, and frontier SaaS creates a high-synergy LP and co-investment partnership with Ei(x)'s deep-tech AIF."}, {"rank": 20, "tier": "Tier 1 (80+)", "name": "B2V Ventures", "score": 86, "dt": 30, "lp": 23, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "B.L. & Vijay Taparia (Supreme Industries — India's leading industrial plastics/manufacturing group)", "evidence": "Explicitly 'invests in innovative ideas and startups at the earliest stages' alongside PE & venture debt", "dm": "Vijay Taparia (Chairman)", "firstName": "Vijay", "email": "vijay.taparia@b2vventures.com", "emailLabel": "vijay.taparia@b2vventures.com", "phone": "", "linkedin": "https://www.linkedin.com/in/vijay-taparia-ab968729", "linkedinLabel": "https://www.linkedin.com/in/vijay-taparia-ab968729", "hook": "Supreme Industries' manufacturing excellence and B2V Ventures' earliest-stage startup mandate make Ei(x)'s Seed-to-Pre-Series A deep-tech AIF an ideal vehicle for Indian robotics, hardware, and AI."}, {"rank": 21, "tier": "Tier 1 (80+)", "name": "Falguni and Sanjay Nayar Family Office", "score": 86, "dt": 26, "lp": 28, "cap": 20, "acc": 12, "location": "Mumbai, India", "origin": "Falguni Nayar (Founder & CEO, Nykaa) & Sanjay Nayar (Founder & Chairman, Sorin Investments; GP, Peak Sustainability Ventures; ex-KKR)", "evidence": "Sanjay Nayar runs Sorin Investments (early-stage tech VC) & Peak Sustainability Ventures (climate/deep-tech VC)", "dm": "Sanjay Nayar (Co-Founder)", "firstName": "Sanjay", "email": "falguni.nayar@nykaa.com", "emailLabel": "Falguni Nayar: falguni.nayar@nykaa.com", "phone": "", "linkedin": "https://linkedin.com/in/sanjay-nayar-bb505136", "linkedinLabel": "Sanjay Nayar: https://linkedin.com/in/sanjay-nayar-bb505136", "hook": "Given Sanjay Nayar's leadership at Sorin Investments and Peak Sustainability Ventures, Ei(x)'s Seed-to-Pre-Series A deep-tech AIF aligns directly with your family office's frontier-tech conviction."}, {"rank": 22, "tier": "Tier 1 (80+)", "name": "3State Ventures", "score": 85, "dt": 33, "lp": 23, "cap": 19, "acc": 10, "location": "Singapore / Mumbai, India", "origin": "Binny Bansal (Flipkart Co-Founder, xto10x); Singapore/Mumbai SFO VC", "evidence": "Explicitly invests in artificial intelligence, robotics, logistics & enterprise software", "dm": "Binny Bansal (Founder)", "firstName": "Binny", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/binnybansal", "linkedinLabel": "https://www.linkedin.com/in/binnybansal", "hook": "3State Ventures' explicit focus on AI and robotics directly mirrors Ei(x)'s core thesis—creating a strong fit for an LP commitment or Seed-to-Pre-Series A deep-tech co-investment partnership."}, {"rank": 23, "tier": "Tier 1 (80+)", "name": "The Raintree Hotels", "score": 85, "dt": 32, "lp": 20, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "Dandekar Family (Leena Dandekar, ex-Camlin Fine Sciences); climate & sustainability SFO", "evidence": "Deploys proprietary capital into climate, sustainability & alternative assets; CEO Mandar Gupte (ex-Walchand Capital, Mumbai Univ BE)", "dm": "Mandar Gupte (CEO)", "firstName": "Mandar", "email": "mandar.gupte@theraintree.co.in", "emailLabel": "mandar.gupte@theraintree.co.in", "phone": "", "linkedin": "https://linkedin.com/in/mandar-gupte-5b99a3", "linkedinLabel": "https://linkedin.com/in/mandar-gupte-5b99a3", "hook": "Combining Camlin Fine Sciences' industrial chemistry roots with Raintree's climate-tech alternative asset mandate, Ei(x)'s AIF offers targeted deep-tech exposure across sustainability, biotech, and robotics."}, {"rank": 24, "tier": "Tier 1 (80+)", "name": "Mirabilis Investment Trust", "score": 85, "dt": 31, "lp": 20, "cap": 19, "acc": 15, "location": "Bengaluru, India", "origin": "K. Dinesh (Co-Founder, Infosys); multi-asset private & public SFO", "evidence": "Infosys co-founder SFO investing across technology & private businesses; dedicated Investment Manager Srinivas Seshadri", "dm": "Srinivas Seshadri (Investment Manager)", "firstName": "Srinivas", "email": "srinivas@mirabilisinvest.com", "emailLabel": "srinivas@mirabilisinvest.com", "phone": "", "linkedin": "https://www.linkedin.com/in/srinivas-seshadri-5708055", "linkedinLabel": "https://www.linkedin.com/in/srinivas-seshadri-5708055", "hook": "Mirabilis Investment Trust's Infosys technology pedigree and private-markets allocation make Ei(x)'s Seed-to-Pre-Series A deep-tech AIF a strong fit for capturing India's sovereign AI and semiconductor wave."}, {"rank": 25, "tier": "Tier 1 (80+)", "name": "Innovations", "score": 85, "dt": 31, "lp": 20, "cap": 19, "acc": 15, "location": "Bengaluru, India", "origin": "S.D. Shibulal (Co-Founder, Infosys); Bengaluru SFO", "evidence": "Infosys co-founder SFO; Director Shreyas Shibulal (UPenn MS) & Kumari Shibulal actively managing family investments", "dm": "Shreyas Shibulal (Director)", "firstName": "Shreyas", "email": "shreyas@iinnovations.com", "emailLabel": "shreyas@iinnovations.com", "phone": "+91-8049155900", "linkedin": "https://linkedin.com/in/shreyas-shibulal-5b4b5a80", "linkedinLabel": "https://linkedin.com/in/shreyas-shibulal-5b4b5a80", "hook": "Building on S.D. Shibulal's Infosys legacy, Ei(x)'s Category I AIF offers Innovations institutional Seed-to-Pre-Series A exposure to India's next generation of deep-tech, AI, and robotics companies."}, {"rank": 26, "tier": "Tier 1 (80+)", "name": "Randev Ventures", "score": 85, "dt": 30, "lp": 25, "cap": 15, "acc": 15, "location": "Delhi / Mumbai / Dubai, India", "origin": "Chandra Shekhar Randev; cross-border India/Middle East/US tech SFO", "evidence": "Head of Investments Shashank Randev is ex-100X.VC & Z Nation Lab; invests in clean technology & enterprise technology startups", "dm": "Shashank Randev (Head of Investments)", "firstName": "Shashank", "email": "shashank@randevventures.com", "emailLabel": "shashank@randevventures.com", "phone": "", "linkedin": "https://linkedin.com/in/shashankrandev", "linkedinLabel": "https://linkedin.com/in/shashankrandev", "hook": "With Shashank Randev's 100X.VC early-stage playbook and Randev Ventures' focus on clean-tech and enterprise tech, Ei(x) offers institutional LP exposure to India's highest-conviction deep-tech seeds."}, {"rank": 27, "tier": "Tier 1 (80+)", "name": "Cervin Family Office & Advisors", "score": 85, "dt": 25, "lp": 27, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "Multi-Family Office founded by Munish Randev (ex-Waterfield Advisors, Avendus, Global Family Office)", "evidence": "Dedicated MFO investment advisory led by veteran institutional allocators (ex-Waterfield, Avendus, Axis Bank)", "dm": "Munish Randev (Founder & CEO)", "firstName": "Munish", "email": "munish@cervinfamilyoffice.com", "emailLabel": "munish@cervinfamilyoffice.com", "phone": "+91-2244764663", "linkedin": "https://linkedin.com/in/munishrandev", "linkedinLabel": "https://linkedin.com/in/munishrandev", "hook": "Munish Randev's institutional MFO platform at Cervin is ideally suited to introduce Ei(x)'s SEBI Cat I deep-tech AIF to UHNI families seeking early-stage Indian semiconductor, AI, and defense exposure."}, {"rank": 28, "tier": "Tier 1 (80+)", "name": "KPB Family Trust", "score": 85, "dt": 24, "lp": 28, "cap": 18, "acc": 15, "location": "Bengaluru, India", "origin": "KP Balaraj (Co-Founder, Sequoia Capital India & WestBridge Capital)", "evidence": "Veteran institutional VC founder running captive VC SFO backed by Sequoia/WestBridge track record", "dm": "KP Balaraj (Founder)", "firstName": "KP", "email": "kp@kpbventures.com", "emailLabel": "kp@kpbventures.com", "phone": "", "linkedin": "https://linkedin.com/in/kp-balaraj-5098a569", "linkedinLabel": "https://linkedin.com/in/kp-balaraj-5098a569", "hook": "With KP Balaraj's foundational legacy building Sequoia India and WestBridge, Ei(x) would be honored to discuss how our Seed-to-Pre-Series A deep-tech AIF is backing India's next IP-driven category leaders."}, {"rank": 29, "tier": "Tier 1 (80+)", "name": "Sharrp Ventures", "score": 85, "dt": 23, "lp": 28, "cap": 19, "acc": 15, "location": "Mumbai, India", "origin": "Harsh & Rishabh Mariwala (Marico); multi-asset SFO", "evidence": "Explicitly invests across unlisted companies and private equity/VC funds with long-term patient capital", "dm": "Rishabh Mariwala (Co-Founder & Managing Partner)", "firstName": "Rishabh", "email": "rishabh@sharrpventures.com", "emailLabel": "rishabh@sharrpventures.com", "phone": "+91-2266480500", "linkedin": "https://linkedin.com/in/rishabhmariwala", "linkedinLabel": "https://linkedin.com/in/rishabhmariwala", "hook": "Sharrp Ventures' patient-capital mandate across unlisted tech and PE/VC funds aligns seamlessly with Ei(x)'s long-horizon Category I AIF backing Indian deep-tech and biotech innovators."}, {"rank": 30, "tier": "Tier 1 (80+)", "name": "LGT Wealth India", "score": 85, "dt": 22, "lp": 28, "cap": 20, "acc": 15, "location": "Mumbai, India", "origin": "Global Princely Family MFO (LGT) India arm; led by CEO Atul Singh & CIO Rajesh Cheruvu", "evidence": "Scaled institutional MFO (206 employees) advising entrepreneurial & family wealth on private markets and alternative investments", "dm": "Rajesh Cheruvu (Managing Director & Chief Investment Officer)", "firstName": "Rajesh", "email": "rajesh.cheruvu@lgtindia.in", "emailLabel": "rajesh.cheruvu@lgtindia.in", "phone": "+91-2250941163", "linkedin": "https://linkedin.com/in/rajesh-cheruvu-76822b25", "linkedinLabel": "https://linkedin.com/in/rajesh-cheruvu-76822b25", "hook": "As LGT Wealth India expands private-market allocations for entrepreneurial families, Ei(x)'s Category I AIF offers institutional-grade access to India's emerging deep-tech and frontier engineering category."}, {"rank": 31, "tier": "Tier 1 (80+)", "name": "Chokhani Group", "score": 84, "dt": 31, "lp": 22, "cap": 16, "acc": 15, "location": "Mumbai, India", "origin": "Chokhani Family (pharma, petrochemicals, agrochemicals & industrial conglomerate)", "evidence": "Director Krishna Chokhani is ex-Zone Startups India Fund & Singularity University; active family treasury & startup investor", "dm": "Krishna Chokhani (Director)", "firstName": "Krishna", "email": "krishna@chokhanigroup.in", "emailLabel": "krishna@chokhanigroup.in", "phone": "+91-2222074507", "linkedin": "https://linkedin.com/in/krishnachokhani", "linkedinLabel": "https://linkedin.com/in/krishnachokhani", "hook": "With Krishna Chokhani's Singularity University and Zone Startups India Fund background plus the group's pharma/chemicals base, Ei(x)'s deep-tech AIF is a strong thesis match across biotech and AI."}, {"rank": 32, "tier": "Tier 1 (80+)", "name": "Generational Capital", "score": 82, "dt": 24, "lp": 27, "cap": 16, "acc": 15, "location": "India", "origin": "Multi-Family Office led by Satwik Jain (ex-Client Associates, Venture Catalysts)", "evidence": "Explicitly lists 'alternative investment funds' (AIFs) in its core MFO offering; founder brings Venture Catalysts early-stage VC background", "dm": "Satwik Jain (Founder & Executive Chairman)", "firstName": "Satwik", "email": "satwik@generationalcapital.in", "emailLabel": "satwik@generationalcapital.in", "phone": "", "linkedin": "https://linkedin.com/in/satwikjain22", "linkedinLabel": "https://linkedin.com/in/satwikjain22", "hook": "Given Generational Capital's active AIF advisory mandate and Satwik Jain's Venture Catalysts roots, Ei(x)'s SEBI Category I deep-tech AIF is a compelling differentiated allocation for your client families."}, {"rank": 33, "tier": "Tier 1 (80+)", "name": "Client Associates", "score": 82, "dt": 22, "lp": 28, "cap": 20, "acc": 12, "location": "Gurugram, India", "origin": "India's largest independent MFO (303 employees); Co-Founders Himanshu Kohli & Rohit Sarin", "evidence": "Himanshu Kohli is Founder & Managing Partner of Cap Alpha Ventures alongside Client Associates' premier MFO advisory platform", "dm": "Himanshu Kohli (Co-Founder)", "firstName": "Himanshu", "email": "", "emailLabel": "", "phone": "+91-1244995400", "linkedin": "https://linkedin.com/in/himanshu-kohli-193998", "linkedinLabel": "https://linkedin.com/in/himanshu-kohli-193998", "hook": "Given Himanshu Kohli's venture leadership at Cap Alpha Ventures and Client Associates' marquee UHNI base, Ei(x)'s Cat I AIF is well-positioned as a dedicated Indian deep-tech allocation."}, {"rank": 34, "tier": "Tier 1 (80+)", "name": "ACRO-INVESTMENTS", "score": 81, "dt": 30, "lp": 22, "cap": 14, "acc": 15, "location": "Panipat, India", "origin": "Paliwal Family (Paliwal Exports Group); manufacturing & tech SFO VC", "evidence": "Explicitly invests in 'technology, manufacturing, solar' via captive VC arm led by Priyankaa Paliwal", "dm": "Priyankaa Paliwal (Founder)", "firstName": "Priyankaa", "email": "priyankaa@acroinvestments.com", "emailLabel": "priyankaa@acroinvestments.com", "phone": "", "linkedin": "https://www.linkedin.com/in/priyankaa-p-ba58212", "linkedinLabel": "https://www.linkedin.com/in/priyankaa-p-ba58212", "hook": "ACRO-Investments' focus on technology, manufacturing, and solar pairs cleanly with Ei(x)'s Seed-to-Pre-Series A investments in Indian robotics, industrial AI, and frontier hardware."}, {"rank": 35, "tier": "Tier 1 (80+)", "name": "Varalakshmi Enterprises", "score": 80, "dt": 30, "lp": 22, "cap": 18, "acc": 10, "location": "Bengaluru, India", "origin": "Grandhi Family (Kiran Kumar Grandhi — Corporate Chairman, GMR Group & MD/CEO, GMR Airports Infrastructure)", "evidence": "Captive VC & SFO of GMR Group (airports/aerospace & infrastructure conglomerate)", "dm": "Kiran Kumar Grandhi (Partner)", "firstName": "Kiran", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/kiran-kumar-grandhi-469a0969", "linkedinLabel": "https://linkedin.com/in/kiran-kumar-grandhi-469a0969", "hook": "GMR Group's leadership in Indian aviation and airport infrastructure makes Varalakshmi Enterprises a strategic LP fit for Ei(x)'s aerospace, defense, and robotics deep-tech fund."}, {"rank": 36, "tier": "Tier 1 (80+)", "name": "Chhattisgarh Investments", "score": 80, "dt": 30, "lp": 17, "cap": 18, "acc": 15, "location": "Nagpur, India", "origin": "Sarda Family (Kamal Sarda, MD & Chairman, Sarda Energy and Minerals Ltd — VNIT Nagpur BEng)", "evidence": "Industrial energy & minerals conglomerate SFO with dedicated CFO (Karan Dulani) managing investments", "dm": "Kamal Sarda (Director)", "firstName": "Kamal", "email": "kksarda@seml.co.in", "emailLabel": "kksarda@seml.co.in", "phone": "+91-7773014301", "linkedin": "https://linkedin.com/in/kamal-sarda-10457bab", "linkedinLabel": "https://linkedin.com/in/kamal-sarda-10457bab", "hook": "Sarda Energy's engineering and industrial foundation aligns well with Ei(x)'s Seed-to-Pre-Series A deep-tech AIF targeting Indian semiconductors, robotics, and advanced manufacturing."}, {"rank": 37, "tier": "Tier 1 (80+)", "name": "Dalmia Group Holdings", "score": 80, "dt": 28, "lp": 18, "cap": 19, "acc": 15, "location": "Delhi, India", "origin": "Dalmia Family (Gaurav Dalmia, Founder; Columbia MBA); industrial cement/manufacturing conglomerate SFO", "evidence": "Explicitly invests in private equity & private markets alongside public equities; seasoned institutional investor", "dm": "Gaurav Dalmia (Founder)", "firstName": "Gaurav", "email": "gdalmia@landmarkholdings.in", "emailLabel": "gdalmia@landmarkholdings.in", "phone": "", "linkedin": "https://linkedin.com/in/gaurav-dalmia-0825aa5", "linkedinLabel": "https://linkedin.com/in/gaurav-dalmia-0825aa5", "hook": "Dalmia Group Holdings' industrial roots and institutional PE track record align well with Ei(x)'s Category I AIF backing India's foundational semiconductor, robotics, and aerospace startups."}, {"rank": 38, "tier": "Tier 1 (80+)", "name": "Jericho Ventures", "score": 80, "dt": 24, "lp": 26, "cap": 15, "acc": 15, "location": "Mumbai, India", "origin": "Multi-Family Office founded by Abhishek Sipani (ex-TrustPlutus, Black Swan Wealth)", "evidence": "Explicitly allocates to 'start-up investing, private equity, venture debt, and alternative investment funds (AIFs)'", "dm": "Abhishek Sipani (Founder & Director)", "firstName": "Abhishek", "email": "abhishek@jerichoventures.in", "emailLabel": "abhishek@jerichoventures.in", "phone": "+91-2262396024", "linkedin": "https://linkedin.com/in/abhishek-sipani-0257101b", "linkedinLabel": "https://linkedin.com/in/abhishek-sipani-0257101b", "hook": "With Jericho Ventures actively allocating client capital into AIFs and early-stage startups, Ei(x)'s SEBI Cat I deep-tech fund offers a differentiated frontier-tech sleeve for your HNI families."}, {"rank": 39, "tier": "Tier 1 (80+)", "name": "Equirus Family Office", "score": 80, "dt": 21, "lp": 26, "cap": 18, "acc": 15, "location": "Bengaluru, India", "origin": "Equirus / Credence Multi-Family Office (43 employees); Co-Founders Sanjay Gowda & Gaurav Dhawan", "evidence": "Institutional MFO platform under Equirus Group advising UHNI families on private wealth & alternative allocations", "dm": "Sanjay Gowda (Co-Founder)", "firstName": "Sanjay", "email": "sanjay@credencefamilyoffice.com", "emailLabel": "sanjay@credencefamilyoffice.com", "phone": "+91-8041698444", "linkedin": "https://linkedin.com/in/sanjay-gowda-9787b511", "linkedinLabel": "https://linkedin.com/in/sanjay-gowda-9787b511", "hook": "Equirus Family Office's institutional UHNI platform is a strong distribution and LP partner for Ei(x)'s SEBI-registered Category I deep-tech AIF."}, {"rank": 40, "tier": "Tier 2 (65-79)", "name": "Bhagnani Family Office", "score": 79, "dt": 33, "lp": 23, "cap": 13, "acc": 10, "location": "Mumbai, India", "origin": "Deepak Bhagnani; early-stage technology VC SFO", "evidence": "Explicitly invests in early-stage technology startups in 'data analytics, logistics, and defense technology' sectors", "dm": "Deepak Bhagnani (Founder & Director)", "firstName": "Deepak", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/deepak-bhagnani-family-office-03543750", "linkedinLabel": "https://www.linkedin.com/in/deepak-bhagnani-family-office-03543750", "hook": "Bhagnani Family Office's direct conviction in early-stage defense technology and data analytics makes Ei(x)'s Seed-to-Pre-Series A defense, aerospace, and AI AIF a spot-on LP match."}, {"rank": 41, "tier": "Tier 2 (65-79)", "name": "Nandatha", "score": 79, "dt": 30, "lp": 19, "cap": 15, "acc": 15, "location": "Madurai, India", "origin": "Krishna Nanda (Madurai SFO); long-term emerging-market investor", "evidence": "Explicitly invests in 'energy, health and AI' companies at development/growth stages", "dm": "Kaushal Singh (Executive Partner)", "firstName": "Kaushal", "email": "kaushal@poornatha.com", "emailLabel": "kaushal@poornatha.com", "phone": "+91-9500503331", "linkedin": "https://www.linkedin.com/in/kaushalsingh-rd", "linkedinLabel": "https://www.linkedin.com/in/kaushalsingh-rd", "hook": "Nandatha's long-term focus on AI, health, and energy aligns directly with Ei(x)'s patient Category I AIF backing India's early-stage AI, biotech, and deep-tech builders."}, {"rank": 42, "tier": "Tier 2 (65-79)", "name": "Vernalis Capital", "score": 79, "dt": 27, "lp": 23, "cap": 14, "acc": 15, "location": "Chennai, India", "origin": "Bala Chandra (Founder & CEO, Propel Technology Group / Vernalis Systems, ex-EY)", "evidence": "IT/software entrepreneur SFO tagged as Captive VC Fund investing in early-stage tech", "dm": "Bala Chandra (Founder & CEO)", "firstName": "Bala", "email": "bala@vernaliscapital.com", "emailLabel": "bala@vernaliscapital.com", "phone": "", "linkedin": "https://linkedin.com/in/bchandra", "linkedinLabel": "https://linkedin.com/in/bchandra", "hook": "With Bala Chandra's deep enterprise software background at Propel Technology Group, Ei(x)'s Seed-to-Pre-Series A deep-tech AIF offers institutional access to India's emerging AI and hardware founders."}, {"rank": 43, "tier": "Tier 2 (65-79)", "name": "Sattva Ventures", "score": 79, "dt": 24, "lp": 22, "cap": 18, "acc": 15, "location": "Bengaluru, India", "origin": "Sattva Group SFO; Co-Founders Adrija Agarwal (ex-Blackstone, Bain) & Shivam Agarwal (ex-Blackstone)", "evidence": "Explicitly invests venture capital across B2B SaaS, Healthcare, Financials & Consumption", "dm": "Adrija Agarwal (Co-Founder)", "firstName": "Adrija", "email": "adrija@sattvaventures.com", "emailLabel": "adrija@sattvaventures.com", "phone": "", "linkedin": "https://linkedin.com/in/adrija-agarwal-366971a9", "linkedinLabel": "https://linkedin.com/in/adrija-agarwal-366971a9", "hook": "With Sattva Ventures' institutional Blackstone pedigree and active venture focus in B2B SaaS and healthcare, Ei(x)'s AIF adds high-conviction Indian biotech, AI, and deep-tech exposure."}, {"rank": 44, "tier": "Tier 2 (65-79)", "name": "Unilazer Ventures", "score": 79, "dt": 21, "lp": 24, "cap": 19, "acc": 15, "location": "Mumbai, India", "origin": "Ronnie Screwvala (Co-Founder, upGrad; ex-UTV); Mumbai SFO", "evidence": "Active early-stage & late-stage venture investor across Indian tech startups with deep institutional track record", "dm": "Ronnie Screwvala (Founder & CEO)", "firstName": "Ronnie", "email": "ronnie@upgrad.com", "emailLabel": "ronnie@upgrad.com", "phone": "+91-2240983730", "linkedin": "https://www.linkedin.com/in/ronniescrewvala", "linkedinLabel": "https://www.linkedin.com/in/ronniescrewvala", "hook": "Unilazer Ventures' pioneering track record backing early-stage Indian founders makes Ei(x)'s Category I deep-tech AIF a strong vehicle to capture India's next IP-driven AI and robotics wave."}, {"rank": 45, "tier": "Tier 2 (65-79)", "name": "Mahansaria Group", "score": 78, "dt": 30, "lp": 17, "cap": 19, "acc": 12, "location": "Mumbai, India", "origin": "Mahansaria Family (Yogesh Mahansaria — Alliance Tire Group, Mahansaria Tyres, Balkrishna Industries)", "evidence": "Global off-highway tire & industrial manufacturing promoter SFO (370 employees)", "dm": "Yogesh Mahansaria (Co-Founder)", "firstName": "Yogesh", "email": "", "emailLabel": "", "phone": "+91-2243481600", "linkedin": "https://linkedin.com/in/yogesh-mahansaria-112350137", "linkedinLabel": "https://linkedin.com/in/yogesh-mahansaria-112350137", "hook": "Mahansaria Group's global manufacturing and automotive scale makes Ei(x)'s deep-tech AIF a strong strategic fit for backing India's next wave of robotics, industrial AI, and hardware startups."}, {"rank": 46, "tier": "Tier 2 (65-79)", "name": "Sanjeev Saraf Family Office", "score": 78, "dt": 28, "lp": 22, "cap": 18, "acc": 10, "location": "Bengaluru, India", "origin": "Sanjeev Saraf (Founder, Polyplex — global industrial polyester films manufacturing)", "evidence": "Tagged as Captive VC & SFO; global industrial manufacturing promoter wealth", "dm": "Sanjeev Saraf (Founder)", "firstName": "Sanjeev", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/sanjiv-saraf-05ba5956", "linkedinLabel": "https://linkedin.com/in/sanjiv-saraf-05ba5956", "hook": "Polyplex's global manufacturing leadership makes Sanjeev Saraf Family Office a natural strategic LP for Ei(x)'s Seed-to-Pre-Series A robotics, semiconductors, and industrial AI fund."}, {"rank": 47, "tier": "Tier 2 (65-79)", "name": "Entrust Family Office", "score": 78, "dt": 21, "lp": 26, "cap": 19, "acc": 12, "location": "Bengaluru, India", "origin": "Bengaluru Multi-Family Office (84 employees); Co-Founder & CEO Sreepriya NS (ex-Kotak, ICICI)", "evidence": "Scaled Bengaluru MFO advising tech-hub UHNI families on private wealth & alternative investment mandates", "dm": "Sreepriya NS (Co-Founder & CEO)", "firstName": "Sreepriya", "email": "", "emailLabel": "", "phone": "+91-8041479777", "linkedin": "https://www.linkedin.com/in/sreepriyans", "linkedinLabel": "https://www.linkedin.com/in/sreepriyans", "hook": "Serving Bengaluru's tech-entrepreneur families, Entrust Family Office is an ideal MFO partner to bring Ei(x)'s Seed-to-Pre-Series A semiconductor, AI, and robotics AIF to your LP base."}, {"rank": 48, "tier": "Tier 2 (65-79)", "name": "SUKVI Ventures", "score": 77, "dt": 27, "lp": 22, "cap": 13, "acc": 15, "location": "Mumbai, India", "origin": "Pareek Family; Partner Saryu Pareek (Ideal Cures pharma excipients, BPharm, ISB MBA)", "evidence": "Captive VC SFO nurturing early-stage startups across diverse sectors; pharma/life-sciences promoter wealth", "dm": "Saryu Pareek (Partner)", "firstName": "Saryu", "email": "saryu@sukvi.com", "emailLabel": "saryu@sukvi.com", "phone": "", "linkedin": "https://linkedin.com/in/saryupareek", "linkedinLabel": "https://linkedin.com/in/saryupareek", "hook": "With Saryu Pareek's pharma background at Ideal Cures and SUKVI's early-stage VC mandate, Ei(x)'s deep-tech AIF offers curated exposure to Indian biotech, AI, and R&D-led startups."}, {"rank": 49, "tier": "Tier 2 (65-79)", "name": "SAR Group Family Office", "score": 76, "dt": 31, "lp": 17, "cap": 18, "acc": 10, "location": "Gurugram, India", "origin": "Malhotra Family (Rakesh Malhotra — Luminous Power Technologies, Livguard, Livpure; ex-Siemens Energy)", "evidence": "Explicitly invests in startups, private companies & alternative assets aligned with sustainability trends; power/EV/hardware promoter wealth", "dm": "Rakesh Malhotra (Co-Founder)", "firstName": "Rakesh", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/rakesh-malhotra-a20b1117", "linkedinLabel": "https://www.linkedin.com/in/rakesh-malhotra-a20b1117", "hook": "With Rakesh Malhotra's hardware and energy-tech track record across Luminous and Livguard, Ei(x)'s deep-tech AIF aligns directly with your mandate in frontier hardware, robotics, and AI."}, {"rank": 50, "tier": "Tier 2 (65-79)", "name": "Mankind Group Family office", "score": 76, "dt": 31, "lp": 16, "cap": 19, "acc": 10, "location": "Delhi, India", "origin": "Juneja Family (Rajeev & Ramesh Juneja — Co-Founders, Mankind Pharma)", "evidence": "Promoter SFO of one of India's largest pharmaceutical companies; massive balance-sheet capacity", "dm": "Rajeev Juneja (Co-Founder)", "firstName": "Rajeev", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/rajeev-juneja-2a2045227", "linkedinLabel": "https://linkedin.com/in/rajeev-juneja-2a2045227", "hook": "Mankind Pharma's R&D and healthcare scale makes Ei(x)'s Category I AIF a natural strategic LP vehicle for backing India's early-stage biotech, AI, and life-sciences innovators."}, {"rank": 51, "tier": "Tier 2 (65-79)", "name": "VCMint", "score": 76, "dt": 25, "lp": 21, "cap": 15, "acc": 15, "location": "Hyderabad, India", "origin": "Aditya Vuchi (Founder, MediaMint; CBIT BE); founder-first tech SFO", "evidence": "Explicitly provides 'founder-first capital without traditional fund lifecycle pressures to resilient early-stage tech builders'", "dm": "Aditya Vuchi (Founder & Managing Partner)", "firstName": "Aditya", "email": "aditya@vcmint.com", "emailLabel": "aditya@vcmint.com", "phone": "", "linkedin": "https://www.linkedin.com/in/adityavuchi", "linkedinLabel": "https://www.linkedin.com/in/adityavuchi", "hook": "VCMint's founder-first conviction in early-stage tech builders aligns naturally with Ei(x)'s Seed-to-Pre-Series A deep-tech AIF backing India's top AI, robotics, and semiconductor founders."}, {"rank": 52, "tier": "Tier 2 (65-79)", "name": "Ajanta Pharma Founders Family Office", "score": 75, "dt": 31, "lp": 16, "cap": 18, "acc": 10, "location": "Mumbai, India", "origin": "Ajanta Pharma Promoters (Founder Ravi Choithani); Mumbai SFO", "evidence": "Explicitly manages wealth and strategic investments beyond pharmaceuticals; pharma R&D wealth origin", "dm": "Ravi Choithani (Founder)", "firstName": "Ravi", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/ravi-choithani-67606520", "linkedinLabel": "https://www.linkedin.com/in/ravi-choithani-67606520", "hook": "As Ajanta Pharma's family office diversifies into strategic investments beyond pharma, Ei(x)'s Seed-to-Pre-Series A AIF offers institutional exposure to Indian biotech, AI, and deep-tech."}, {"rank": 53, "tier": "Tier 2 (65-79)", "name": "Smiti Holding And Trading Company", "score": 75, "dt": 26, "lp": 23, "cap": 16, "acc": 10, "location": "Mumbai, India", "origin": "Dani Family (Vita Jalaj Dani — Asian Paints promoter family); Mumbai captive VC SFO", "evidence": "Explicitly a 'venture capital fund investing in early-stage tech startups' backed by Asian Paints promoter wealth", "dm": "Vita Jalaj Dani (Managing Director)", "firstName": "Vita", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/vita-dani-001791116", "linkedinLabel": "https://linkedin.com/in/vita-dani-001791116", "hook": "Combining Asian Paints' industrial pedigree with Smiti Holding's early-stage tech VC mandate, Ei(x)'s Cat I AIF provides structured exposure to India's Seed-to-Pre-Series A deep-tech leaders."}, {"rank": 54, "tier": "Tier 2 (65-79)", "name": "MGA Ventures", "score": 75, "dt": 23, "lp": 22, "cap": 15, "acc": 15, "location": "Mumbai, India", "origin": "Ashra Family (Gautam Ashra, Kanji Pitamber); Partner Jay Desai (ex-Lodha Capital Markets, Deloitte)", "evidence": "Explicitly invests in venture capital, private equity & startups across fintech, consumer tech & proptech", "dm": "Gautam Ashra (Designated Partner)", "firstName": "Gautam", "email": "gautam.ashra@kanji.in", "emailLabel": "gautam.ashra@kanji.in", "phone": "", "linkedin": "https://linkedin.com/in/gautam-ashra-32b04483", "linkedinLabel": "https://linkedin.com/in/gautam-ashra-32b04483", "hook": "MGA Ventures' active venture capital mandate and dedicated investment team make Ei(x)'s Seed-to-Pre-Series A deep-tech AIF a compelling high-alpha addition to your private-markets book."}, {"rank": 55, "tier": "Tier 2 (65-79)", "name": "Lodha Ventures", "score": 75, "dt": 20, "lp": 22, "cap": 18, "acc": 15, "location": "Mumbai, India", "origin": "Abhinandan Lodha (Chairman, House of Abhinandan Lodha); Mumbai captive VC SFO", "evidence": "Captive VC SFO with dedicated investment leadership (Abhinandan Lodha & Founding Principal Baljeet Oberoi)", "dm": "Abhinandan Lodha (Founder)", "firstName": "Abhinandan", "email": "abhinandan.lodha@lodhaventures.com", "emailLabel": "abhinandan.lodha@lodhaventures.com", "phone": "+91-2271519000", "linkedin": "https://linkedin.com/in/deepak-sharma-35a2961b7", "linkedinLabel": "https://linkedin.com/in/deepak-sharma-35a2961b7", "hook": "As Lodha Ventures expands its venture capital footprint beyond real estate, Ei(x)'s SEBI Cat I AIF offers institutional Seed-to-Pre-Series A exposure to Indian deep-tech and AI."}, {"rank": 56, "tier": "Tier 2 (65-79)", "name": "Punj Sons Family Office", "score": 74, "dt": 30, "lp": 16, "cap": 18, "acc": 10, "location": "Delhi, India", "origin": "Atul Punj (ex-Punj Lloyd — EPC, energy, infrastructure & defense engineering)", "evidence": "Industrial engineering & defense-adjacent EPC promoter wealth deploying into private-market opportunities", "dm": "Atul Punj (Owner)", "firstName": "Atul", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/atul-punj-46505275", "linkedinLabel": "https://www.linkedin.com/in/atul-punj-46505275", "hook": "Given Atul Punj's heavy-engineering and infrastructure background, Ei(x)'s deep-tech AIF offers high-conviction early-stage exposure to Indian aerospace, defense, and robotics."}, {"rank": 57, "tier": "Tier 2 (65-79)", "name": "Bryanston Investments", "score": 74, "dt": 30, "lp": 15, "cap": 19, "acc": 10, "location": "Mumbai, India", "origin": "Parekh Family (Promoters of Pidilite Industries — specialty chemicals & adhesives)", "evidence": "Specialty chemicals/industrial conglomerate SFO with substantial institutional LP ticket capacity", "dm": "Neerav Parekh (CEO)", "firstName": "Neerav", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/neeravp", "linkedinLabel": "https://www.linkedin.com/in/neeravp", "hook": "Pidilite's deep materials-science and manufacturing heritage aligns naturally with Ei(x)'s Category I AIF backing India's early-stage deep-tech, biotech, and robotics founders."}, {"rank": 58, "tier": "Tier 2 (65-79)", "name": "NISA Family Trust", "score": 74, "dt": 29, "lp": 16, "cap": 19, "acc": 10, "location": "Ahmedabad, India", "origin": "Nisa Godrej (Godrej Group); industrial, aerospace & consumer conglomerate SFO", "evidence": "Promoter SFO of Godrej Group with strong institutional capacity and multi-sector exposure", "dm": "Nisa Godrej (Founder)", "firstName": "Nisa", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://in.linkedin.com/in/nisaba-godrej-08507a79", "linkedinLabel": "https://in.linkedin.com/in/nisaba-godrej-08507a79", "hook": "Building on Godrej's engineering and innovation ethos, Ei(x)'s Category I AIF offers Nisa Family Trust dedicated early-stage access to Indian AI, robotics, aerospace, and biotech."}, {"rank": 59, "tier": "Tier 2 (65-79)", "name": "Veocap Ventures", "score": 74, "dt": 25, "lp": 23, "cap": 14, "acc": 12, "location": "Noida, India", "origin": "Vishal Gandhi (Managing Partner); Noida captive VC SFO", "evidence": "Explicitly provides 'family office investments in high-growth technology startups'", "dm": "Vishal Gandhi (Managing Partner)", "firstName": "Vishal", "email": "", "emailLabel": "", "phone": "+91-9810002334", "linkedin": "https://www.linkedin.com/in/drvishal-gandhi", "linkedinLabel": "https://www.linkedin.com/in/drvishal-gandhi", "hook": "Veocap Ventures' mandate in high-growth technology startups pairs cleanly with Ei(x)'s Seed-to-Pre-Series A deep-tech AIF across AI, semiconductors, and robotics."}, {"rank": 60, "tier": "Tier 2 (65-79)", "name": "Unmaj", "score": 73, "dt": 27, "lp": 20, "cap": 12, "acc": 14, "location": "Ahmedabad, India", "origin": "Family Office", "evidence": "Asset Management > Wealth Management > Multi Family Offices", "dm": "Rajendra Nanubhai Majithia (Designated Partner)", "firstName": "Rajendra", "email": "rajendra@urmingroup.com", "emailLabel": "rajendra@urmingroup.com", "phone": "", "linkedin": "https://www.linkedin.com/in/rajendra-n-majithia-15aa662a", "linkedinLabel": "https://www.linkedin.com/in/rajendra-n-majithia-15aa662a", "hook": "Ei(x)'s SEBI Category I AIF offers Unmaj structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 61, "tier": "Tier 2 (65-79)", "name": "Raika Godrej Family Trust", "score": 72, "dt": 29, "lp": 16, "cap": 19, "acc": 8, "location": "Mumbai, India", "origin": "Godrej Family (aerospace, precision engineering, appliances & chemicals conglomerate)", "evidence": "Promoter trust of Godrej Group (deep heritage in Indian aerospace, defense & precision manufacturing)", "dm": "Raika Godrej (Founder)", "firstName": "Raika", "email": "", "emailLabel": "", "phone": "+91-2223004824", "linkedin": "", "linkedinLabel": "", "hook": "With Godrej's iconic legacy in Indian aerospace and precision engineering, Ei(x)'s Seed-to-Pre-Series A deep-tech AIF is a strong thesis fit for backing India's next frontier-tech startups."}, {"rank": 62, "tier": "Tier 2 (65-79)", "name": "VSJ Fincap", "score": 70, "dt": 27, "lp": 21, "cap": 12, "acc": 10, "location": "Delhi, India", "origin": "Single family office of Varinder Singh Jawanda, Chief Executive Officer of MASLWORLD", "evidence": "Boutique financial services firm which is run as a family office. It provides mentorship, assistance and funding to startups. Along with this it also provides e...", "dm": "Varinder Singh Jawanda (Founder & CEO)", "firstName": "Varinder", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/varindersinghjawanda", "linkedinLabel": "https://linkedin.com/in/varindersinghjawanda", "hook": "Ei(x)'s SEBI Category I AIF offers VSJ Fincap structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 63, "tier": "Tier 2 (65-79)", "name": "Prive One Family Office", "score": 70, "dt": 27, "lp": 20, "cap": 12, "acc": 11, "location": "Bengaluru, India", "origin": "Provider of strategic advisory services for managing private family wealth", "evidence": "Provider of strategic advisory services for managing private family wealth. This institution coordinates governance, investment management, tax structuring, suc...", "dm": "Santhosh Ravindrachari (Founder & Principal Advisor)", "firstName": "Santhosh", "email": "", "emailLabel": "", "phone": "+91-9945193691", "linkedin": "https://www.linkedin.com/in/santhosh-ravindrachari-497958417", "linkedinLabel": "https://www.linkedin.com/in/santhosh-ravindrachari-497958417", "hook": "Ei(x)'s SEBI Category I AIF offers Prive One Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 64, "tier": "Tier 2 (65-79)", "name": "Kemfin Family Office", "score": 70, "dt": 27, "lp": 17, "cap": 12, "acc": 14, "location": "Bengaluru, India", "origin": "Single family office of Karan Bagaria, Managing Director of Kemfin Family Office", "evidence": "Single family office. It invest in real estate, equity (pvt and listed), structured credit, venture debt and other alternate investment classes.", "dm": "Karan Bagaria (Managing Director)", "firstName": "Karan", "email": "karan.bagaria@kemwellpharma.com", "emailLabel": "karan.bagaria@kemwellpharma.com", "phone": "", "linkedin": "https://www.linkedin.com/in/karan-bagaria", "linkedinLabel": "https://www.linkedin.com/in/karan-bagaria", "hook": "Ei(x)'s SEBI Category I AIF offers Kemfin Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 65, "tier": "Tier 2 (65-79)", "name": "Value Ventures", "score": 70, "dt": 27, "lp": 17, "cap": 12, "acc": 14, "location": "Mumbai / Jeddah / New York, India", "origin": "Value Ventures is the investment banking arm of Value Group, a single-family office established in 1981 with US$550 million in assets under management", "evidence": "Value Ventures is the investment banking arm of Value Group, a single-family office established in 1981 with US$550 million in assets under management. Capital ...", "dm": "Vikas Shirke (Managing Director)", "firstName": "Vikas", "email": "vikas@valueventures.in", "emailLabel": "vikas@valueventures.in", "phone": "+1-2262606833", "linkedin": "https://linkedin.com/in/vikasshirke-director-valuegroup", "linkedinLabel": "https://linkedin.com/in/vikasshirke-director-valuegroup", "hook": "Ei(x)'s SEBI Category I AIF offers Value Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 66, "tier": "Tier 2 (65-79)", "name": "Aakash Emprise", "score": 70, "dt": 21, "lp": 21, "cap": 14, "acc": 14, "location": "Delhi, India", "origin": "Single family office based investment firm", "evidence": "Single family office based investment firm. It provides capital and strategic support to high-potential SMEs and startups. It seek out high-potential businesses...", "dm": "Aakash Chaudhry (Founder)", "firstName": "Aakash", "email": "aakash@aakashemprise.com", "emailLabel": "aakash@aakashemprise.com", "phone": "", "linkedin": "https://linkedin.com/in/aakash-chaudhry-7b2b573", "linkedinLabel": "https://linkedin.com/in/aakash-chaudhry-7b2b573", "hook": "Ei(x)'s SEBI Category I AIF offers Aakash Emprise structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 67, "tier": "Tier 2 (65-79)", "name": "Culture Cap", "score": 68, "dt": 27, "lp": 21, "cap": 12, "acc": 8, "location": "Delhi, India", "origin": "Single family office of Peyush Bansal,  co-founder and CEO of Lenskart", "evidence": "Venture capital and private equity firm. It provides investments in sectors such as agriculture, HR, consumer and more.", "dm": "Peyush Bansal (Promoter)", "firstName": "Peyush", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/peyushbansal", "linkedinLabel": "https://www.linkedin.com/in/peyushbansal", "hook": "Ei(x)'s SEBI Category I AIF offers Culture Cap structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 68, "tier": "Tier 2 (65-79)", "name": "Marwar Capital", "score": 68, "dt": 27, "lp": 13, "cap": 14, "acc": 14, "location": "Mumbai, India", "origin": "Single family office focused on multiple industries", "evidence": "Single Family Offices > SFOs", "dm": "Kashish Shah (Partner)", "firstName": "Kashish", "email": "kashish.shah@marwarcap.com", "emailLabel": "kashish.shah@marwarcap.com", "phone": "", "linkedin": "https://linkedin.com/in/kashish-shah-610a0473", "linkedinLabel": "https://linkedin.com/in/kashish-shah-610a0473", "hook": "Ei(x)'s SEBI Category I AIF offers Marwar Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 69, "tier": "Tier 2 (65-79)", "name": "Atlas Family Office", "score": 68, "dt": 21, "lp": 21, "cap": 12, "acc": 14, "location": "Chennai, India", "origin": "Single-family office focused on multiple investments", "evidence": "Venture Capital Funds > Independent Funds > Conventional VCs", "dm": "Sam Sameer Mehta (Chairperson, Board of Directors & Chief Investment Director)", "firstName": "Sam", "email": "sam@atlasventurez.com", "emailLabel": "sam@atlasventurez.com", "phone": "", "linkedin": "https://www.linkedin.com/in/sammehta", "linkedinLabel": "https://www.linkedin.com/in/sammehta", "hook": "Ei(x)'s SEBI Category I AIF offers Atlas Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 70, "tier": "Tier 2 (65-79)", "name": "Foresight Family Office", "score": 67, "dt": 21, "lp": 20, "cap": 12, "acc": 14, "location": "Bengaluru, India", "origin": "Provider of family office, investment management and advisory services", "evidence": "Foresight Family Office is an independent Multi-Family Office that serves High Net-worth investors globally. Its services are customized that includes Advisory ...", "dm": "Kishore Raj (Founder & CEO)", "firstName": "Kishore", "email": "kishore@foresightfos.com", "emailLabel": "kishore@foresightfos.com", "phone": "+91-8043742524", "linkedin": "https://linkedin.com/in/kishore-raj-4841b914", "linkedinLabel": "https://linkedin.com/in/kishore-raj-4841b914", "hook": "Ei(x)'s SEBI Category I AIF offers Foresight Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 71, "tier": "Tier 2 (65-79)", "name": "Wektra Family Office", "score": 67, "dt": 21, "lp": 20, "cap": 12, "acc": 14, "location": "Bengaluru, India", "origin": "Multi-family office that assists HNWIs and UHNWIs", "evidence": "Multi-family office that assists HNWIs and UHNWIs. It provides diversified financial solutions including wealth management and investment services to families a...", "dm": "Manu Sreenivasan (Founder & Managing Director)", "firstName": "Manu", "email": "manu.sreenivasan@wektrafamilyoffice.com", "emailLabel": "manu.sreenivasan@wektrafamilyoffice.com", "phone": "", "linkedin": "https://linkedin.com/in/msreenivasan", "linkedinLabel": "https://linkedin.com/in/msreenivasan", "hook": "Ei(x)'s SEBI Category I AIF offers Wektra Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 72, "tier": "Tier 2 (65-79)", "name": "Bipin Patel Family Office", "score": 66, "dt": 27, "lp": 17, "cap": 12, "acc": 10, "location": "India", "origin": "Single family office based private investment firm", "evidence": "Single family office based private investment firm. It seeks to invest in early-stage and later-stage firms.", "dm": "Preet Patel (CEO)", "firstName": "Preet", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/preet-patel-692a52252", "linkedinLabel": "https://www.linkedin.com/in/preet-patel-692a52252", "hook": "Ei(x)'s SEBI Category I AIF offers Bipin Patel Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 73, "tier": "Tier 2 (65-79)", "name": "Pico Capital", "score": 66, "dt": 27, "lp": 13, "cap": 14, "acc": 12, "location": "Mumbai, India", "origin": "Single family office of Ajay Bhartiya, founder of Pico Capital Pvt. Ltd", "evidence": "Single family office of Ajay Bhartiya, founder of Pico Capital Pvt. Ltd. It manage proprietary capital by investing across different asset classes.", "dm": "Ajay Bhartiya (Founder & Managing Director)", "firstName": "Ajay", "email": "abhartiya@picocap.in", "emailLabel": "abhartiya@picocap.in", "phone": "+91-2243430500", "linkedin": "https://linkedin.com/in/chhabriaaarti", "linkedinLabel": "https://linkedin.com/in/chhabriaaarti", "hook": "Ei(x)'s SEBI Category I AIF offers Pico Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 74, "tier": "Tier 2 (65-79)", "name": "Jaipuria Group", "score": 65, "dt": 21, "lp": 13, "cap": 17, "acc": 14, "location": "Delhi, India", "origin": "Single family office of CK Jaipuria, chairman and managing director of Pearl beverages Ltd", "evidence": "Jaipuria Group is a diversified conglomerate operating on multiple businesses. The company operates businesses in beverages, pizzas, sports academies, informati...", "dm": "Anuraag Jaipuria (Managing Director)", "firstName": "Anuraag", "email": "anuraag@jaipuria.co", "emailLabel": "anuraag@jaipuria.co", "phone": "+91-1123321098", "linkedin": "https://linkedin.com/in/anuraag-jaipuria-7160029", "linkedinLabel": "https://linkedin.com/in/anuraag-jaipuria-7160029", "hook": "Ei(x)'s SEBI Category I AIF offers Jaipuria Group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 75, "tier": "Tier 2 (65-79)", "name": "Conscience Multi Family Office", "score": 65, "dt": 17, "lp": 20, "cap": 14, "acc": 14, "location": "Chennai, India", "origin": "Provider of wealth management and financial advisory services", "evidence": "Conscience Multi Family Office focuses on guiding families and diverse groups, in Investment Management, Fund Raising and Financial Advisory including Legal & T...", "dm": "Ronak Shah (Co-Founder)", "firstName": "Ronak", "email": "ronak@consciencemfo.com", "emailLabel": "ronak@consciencemfo.com", "phone": "", "linkedin": "https://linkedin.com/in/connectwithronakshah", "linkedinLabel": "https://linkedin.com/in/connectwithronakshah", "hook": "Ei(x)'s SEBI Category I AIF offers Conscience Multi Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 76, "tier": "Tier 2 (65-79)", "name": "Sincere Syndication", "score": 65, "dt": 17, "lp": 20, "cap": 17, "acc": 11, "location": "Chennai, India", "origin": "Family office focused on multiple sectors", "evidence": "Asset Management > Wealth Management > Multi Family Offices", "dm": "Lakshmanan S (Senior Partner)", "firstName": "Lakshmanan", "email": "", "emailLabel": "", "phone": "+91-4445546075", "linkedin": "https://linkedin.com/in/lakshmanan-s-832112105", "linkedinLabel": "https://linkedin.com/in/lakshmanan-s-832112105", "hook": "Ei(x)'s SEBI Category I AIF offers Sincere Syndication structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 77, "tier": "Tier 3 (50-64)", "name": "Taparia Family Office", "score": 64, "dt": 21, "lp": 21, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Taparia Family Office manages the Taparia family’s wealth and invests it for long-term growth", "evidence": "Taparia Family Office manages the Taparia family’s wealth and invests it for long-term growth. Invests directly in Indian startups across stages, with a stated ...", "dm": "Ashutosh Taparia (Founder)", "firstName": "Ashutosh", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/ashutosh-taparia-91564b235", "linkedinLabel": "https://linkedin.com/in/ashutosh-taparia-91564b235", "hook": "Ei(x)'s SEBI Category I AIF offers Taparia Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 78, "tier": "Tier 3 (50-64)", "name": "Hda Tech Growth", "score": 64, "dt": 21, "lp": 21, "cap": 12, "acc": 10, "location": "Surat, India", "origin": "Family office focused on multiple sectors", "evidence": "Family office focused on multiple sectors. It aims to fund and support the growth of next-generation technology companies.", "dm": "Harsh Desai (CEO & Director)", "firstName": "Harsh", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/harsh-desai-711b42177", "linkedinLabel": "https://www.linkedin.com/in/harsh-desai-711b42177", "hook": "Ei(x)'s SEBI Category I AIF offers Hda Tech Growth structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 79, "tier": "Tier 3 (50-64)", "name": "Manyavar Family Office", "score": 64, "dt": 21, "lp": 17, "cap": 12, "acc": 14, "location": "Kolkata, India", "origin": "Single family office of Ravi Modi, the founder of Vedant Fashions", "evidence": "Single family office of Ravi Modi, the founder of Vedant Fashions. It focuses on investing in tech startups. It focuses to invests in pre-seed stage of kitchen ...", "dm": "Ravi Modi (Founder & Owner)", "firstName": "Ravi", "email": "ravi.modi@manyavar.com", "emailLabel": "ravi.modi@manyavar.com", "phone": "", "linkedin": "https://linkedin.com/in/ravi-modi-8b218978", "linkedinLabel": "https://linkedin.com/in/ravi-modi-8b218978", "hook": "Ei(x)'s SEBI Category I AIF offers Manyavar Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 80, "tier": "Tier 3 (50-64)", "name": "Kimirica Ventures", "score": 64, "dt": 17, "lp": 21, "cap": 12, "acc": 14, "location": "Indore, India", "origin": "Venture capital fund backed by single family office", "evidence": "Venture Capital Funds > Captive Funds > Single Family Offices", "dm": "Mohit Jain (Co-Founder & Director)", "firstName": "Mohit", "email": "mohit.jain@kimiricaventures.com", "emailLabel": "mohit.jain@kimiricaventures.com", "phone": "", "linkedin": "https://www.linkedin.com/in/mohit-jain-kimirica", "linkedinLabel": "https://www.linkedin.com/in/mohit-jain-kimirica", "hook": "Ei(x)'s SEBI Category I AIF offers Kimirica Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 81, "tier": "Tier 3 (50-64)", "name": "Jaipur Capital", "score": 64, "dt": 17, "lp": 21, "cap": 12, "acc": 14, "location": "Delhi / Singapore, India", "origin": "Single family office of Johari Family", "evidence": "Venture Capital Funds > Independent Funds > Conventional VCs", "dm": "Prakash Johari (Partner)", "firstName": "Prakash", "email": "prakash@maxposuremedia.com", "emailLabel": "prakash@maxposuremedia.com", "phone": "+65-31634049", "linkedin": "https://linkedin.com/in/prakashjohari", "linkedinLabel": "https://linkedin.com/in/prakashjohari", "hook": "Ei(x)'s SEBI Category I AIF offers Jaipur Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 82, "tier": "Tier 3 (50-64)", "name": "Paipal Ventures", "score": 64, "dt": 17, "lp": 21, "cap": 12, "acc": 14, "location": "Mysuru, India", "origin": "Single Family office focused on multiple sectors", "evidence": "Single Family office focused on multiple sectors. It invests in founders with scalable ideas. It provides transformative capital and a deep involvement with the...", "dm": "Ajith Pai (Founder, Founding Partner & Principal)", "firstName": "Ajith", "email": "ajith@paipal.vc", "emailLabel": "ajith@paipal.vc", "phone": "", "linkedin": "https://linkedin.com/in/ajith-pai-09b30a2", "linkedinLabel": "https://linkedin.com/in/ajith-pai-09b30a2", "hook": "Ei(x)'s SEBI Category I AIF offers Paipal Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 83, "tier": "Tier 3 (50-64)", "name": "Nirvana Holdings", "score": 64, "dt": 17, "lp": 21, "cap": 12, "acc": 14, "location": "Hyderabad, India", "origin": "Single family office of Nara Chandrababu Naidu, former chief minister of Andhra Pradesh", "evidence": "Venture Capital Funds > Captive Funds > Single Family Offices", "dm": "Nara Brahmani (Director)", "firstName": "Nara", "email": "bnara@heritagefoods.in", "emailLabel": "bnara@heritagefoods.in", "phone": "+91-4023390937", "linkedin": "https://linkedin.com/in/brahmani-nara-92bb9215", "linkedinLabel": "https://linkedin.com/in/brahmani-nara-92bb9215", "hook": "Ei(x)'s SEBI Category I AIF offers Nirvana Holdings structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 84, "tier": "Tier 3 (50-64)", "name": "Pricus Venture Partners", "score": 64, "dt": 17, "lp": 21, "cap": 12, "acc": 14, "location": "Mumbai, India", "origin": "Single family office investing in multiple sectors", "evidence": "Venture Capital Funds > Independent Funds > Conventional VCs", "dm": "Pratip Pradipprakash Mazumder (Director)", "firstName": "Pratip", "email": "pratip@pricusventures.com", "emailLabel": "pratip@pricusventures.com", "phone": "", "linkedin": "https://linkedin.com/in/pratip-mazumdar-475aab7", "linkedinLabel": "https://linkedin.com/in/pratip-mazumdar-475aab7", "hook": "Ei(x)'s SEBI Category I AIF offers Pricus Venture Partners structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 85, "tier": "Tier 3 (50-64)", "name": "Chona Family Office", "score": 64, "dt": 13, "lp": 25, "cap": 12, "acc": 14, "location": "Mumbai, India", "origin": "Single family office of Ankit Chona, Founder of HOCCO Ice-creams", "evidence": "Single-family office. It is focused on PE firm.", "dm": "Ankit Chona (Founder)", "firstName": "Ankit", "email": "ankit.chona@hrplindia.com", "emailLabel": "ankit.chona@hrplindia.com", "phone": "", "linkedin": "https://linkedin.com/in/ankitchona", "linkedinLabel": "https://linkedin.com/in/ankitchona", "hook": "Ei(x)'s SEBI Category I AIF offers Chona Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 86, "tier": "Tier 3 (50-64)", "name": "Altus Family Office", "score": 63, "dt": 17, "lp": 20, "cap": 12, "acc": 14, "location": "Ahmedabad, India", "origin": "Provider of investment management & advisory services", "evidence": "Provide wealth management and family office services. Altus is a family office company providing very specific investment management and advisory solutions to i...", "dm": "Satyen Ochani (Founder)", "firstName": "Satyen", "email": "satyen@altusfamilyoffice.com", "emailLabel": "satyen@altusfamilyoffice.com", "phone": "", "linkedin": "https://linkedin.com/in/satyenochani", "linkedinLabel": "https://linkedin.com/in/satyenochani", "hook": "Ei(x)'s SEBI Category I AIF offers Altus Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 87, "tier": "Tier 3 (50-64)", "name": "Endeavour Family Office", "score": 63, "dt": 17, "lp": 20, "cap": 12, "acc": 14, "location": "Mumbai, India", "origin": "Family office", "evidence": "Family office. It provides comprehensive wealth management and financial planning services to high net worth individuals and families, offering expertise in tax...", "dm": "Bikram Saraf (Co-Founder & CEO)", "firstName": "Bikram", "email": "bikram@endeavourfamilyoffice.com", "emailLabel": "bikram@endeavourfamilyoffice.com", "phone": "+91-2235989363", "linkedin": "https://linkedin.com/in/bikram-saraf-887552a4", "linkedinLabel": "https://linkedin.com/in/bikram-saraf-887552a4", "hook": "Ei(x)'s SEBI Category I AIF offers Endeavour Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 88, "tier": "Tier 3 (50-64)", "name": "Biren Parekh Family Office", "score": 62, "dt": 27, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office", "evidence": "Single family office. It provides personal wealth management and investment structuring for a high‑net‑worth individual with a strong background in banking, cap...", "dm": "Biren Parekh (Founder)", "firstName": "Biren", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/biren-parekh", "linkedinLabel": "https://www.linkedin.com/in/biren-parekh", "hook": "Ei(x)'s SEBI Category I AIF offers Biren Parekh Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 89, "tier": "Tier 3 (50-64)", "name": "MN Family Office", "score": 62, "dt": 27, "lp": 13, "cap": 12, "acc": 10, "location": "Delhi, India", "origin": "Single family office", "evidence": "Single family office. It helps families plan and manage their investments, insurance, tax, and retirement goals through technology‑enabled portfolio monitoring ...", "dm": "Munmun halder (Co-Founder)", "firstName": "Munmun", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/munmun-halder-54b73028", "linkedinLabel": "https://www.linkedin.com/in/munmun-halder-54b73028", "hook": "Ei(x)'s SEBI Category I AIF offers MN Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 90, "tier": "Tier 3 (50-64)", "name": "Midas Capital", "score": 62, "dt": 21, "lp": 13, "cap": 14, "acc": 14, "location": "Noida, India", "origin": "Single family office of the Baheti family", "evidence": "Family office entity investing across asset classes. It is dedicated to building communities through real estate and development. It also offers investment mana...", "dm": "Divian Baheti (Managing Partner)", "firstName": "Divian", "email": "divian@midascapital.co.in", "emailLabel": "divian@midascapital.co.in", "phone": "", "linkedin": "https://linkedin.com/in/divian-baheti-97a50687", "linkedinLabel": "https://linkedin.com/in/divian-baheti-97a50687", "hook": "Ei(x)'s SEBI Category I AIF offers Midas Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 91, "tier": "Tier 3 (50-64)", "name": "GrowthSphere Ventures", "score": 61, "dt": 17, "lp": 21, "cap": 12, "acc": 11, "location": "Delhi, India", "origin": "Single family office based venture capital funding to early-stage companies across sectors", "evidence": "Single family office based venture capital funding to early-stage companies across sectors. It support founders in their entrepreneurial journey, focusing on ca...", "dm": "Vivek Jain (Founder)", "firstName": "Vivek", "email": "", "emailLabel": "", "phone": "+91-9810399273", "linkedin": "https://www.linkedin.com/in/vivek-jain-6896863", "linkedinLabel": "https://www.linkedin.com/in/vivek-jain-6896863", "hook": "Ei(x)'s SEBI Category I AIF offers GrowthSphere Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 92, "tier": "Tier 3 (50-64)", "name": "Prem Ventures", "score": 61, "dt": 17, "lp": 21, "cap": 12, "acc": 11, "location": "Hyderabad, India", "origin": "Single-family office focused on venture capital investments", "evidence": "Venture Capital Funds > Captive Funds > Single Family Offices", "dm": "Prem Singh Tara (Managing Partner)", "firstName": "Prem", "email": "", "emailLabel": "", "phone": "+91-4046586969", "linkedin": "https://linkedin.com/in/premsinghtara", "linkedinLabel": "https://linkedin.com/in/premsinghtara", "hook": "Ei(x)'s SEBI Category I AIF offers Prem Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 93, "tier": "Tier 3 (50-64)", "name": "The Bhogilal Family Office", "score": 60, "dt": 21, "lp": 17, "cap": 12, "acc": 10, "location": "Ahmedabad, India", "origin": "Single family office of The Bhogilal Family", "evidence": "Single family office of The Bhogilal Family. It backs technology and ecommerce‑focused companies, functioning as a single‑family‑owned venture‑investing vehicle...", "dm": "Nirmal Bhogilal (Managing Director & Chairman)", "firstName": "Nirmal", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/nirmal-bhogilal-7b00984", "linkedinLabel": "https://linkedin.com/in/nirmal-bhogilal-7b00984", "hook": "Ei(x)'s SEBI Category I AIF offers The Bhogilal Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 94, "tier": "Tier 3 (50-64)", "name": "MYCap Investments", "score": 60, "dt": 21, "lp": 13, "cap": 12, "acc": 14, "location": "Hyderabad, India", "origin": "Family office of the Yerra Family", "evidence": "Family office of the Yerra Family. Its vision is to fund dynamic entrepreneurs who want to make a difference through their Innovations and support them strategi...", "dm": "Mohnish Yerra (Managing Director)", "firstName": "Mohnish", "email": "mohnishyerra@gmail.com", "emailLabel": "mohnishyerra@gmail.com", "phone": "", "linkedin": "https://linkedin.com/in/mohnishyerra", "linkedinLabel": "https://linkedin.com/in/mohnishyerra", "hook": "Ei(x)'s SEBI Category I AIF offers MYCap Investments structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 95, "tier": "Tier 3 (50-64)", "name": "AINab Family Office", "score": 60, "dt": 21, "lp": 13, "cap": 12, "acc": 14, "location": "Delhi, India", "origin": "Single family office of Sanjay Gupta, Founder at AINab Family Office", "evidence": "Single family office. It focused on supporting entrepreneurs and investing in startups.", "dm": "Sanjay Gupta (Founder)", "firstName": "Sanjay", "email": "s@ainab.fund", "emailLabel": "s@ainab.fund", "phone": "", "linkedin": "https://linkedin.com/in/sanjayg", "linkedinLabel": "https://linkedin.com/in/sanjayg", "hook": "Ei(x)'s SEBI Category I AIF offers AINab Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 96, "tier": "Tier 3 (50-64)", "name": "OFAAFO Advisors", "score": 60, "dt": 21, "lp": 13, "cap": 12, "acc": 14, "location": "Gurugram, India", "origin": "Provider of family office solutions", "evidence": "Provider of family office solutions. It is focused on investing in founders and teams. It invest in businesses across various sectors including consumer goods, ...", "dm": "Siddhi Kaul (CEO & Director)", "firstName": "Siddhi", "email": "siddhi@ofaafoadvisors.com", "emailLabel": "siddhi@ofaafoadvisors.com", "phone": "+91-8826473576", "linkedin": "https://linkedin.com/in/siddhi-kaul-31a1b8107", "linkedinLabel": "https://linkedin.com/in/siddhi-kaul-31a1b8107", "hook": "Ei(x)'s SEBI Category I AIF offers OFAAFO Advisors structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 97, "tier": "Tier 3 (50-64)", "name": "YouWeCan Ventures", "score": 60, "dt": 17, "lp": 21, "cap": 12, "acc": 10, "location": "Gurugram, India", "origin": "Single family office of Yuvraj Singh, founder of YouWeCan", "evidence": "Venture Capital Funds > Captive Funds > Single Family Offices", "dm": "Yuvraj Singh (Co-Founder)", "firstName": "Yuvraj", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/yuvi-singh-0b734b123", "linkedinLabel": "https://linkedin.com/in/yuvi-singh-0b734b123", "hook": "Ei(x)'s SEBI Category I AIF offers YouWeCan Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 98, "tier": "Tier 3 (50-64)", "name": "Green Capital group", "score": 60, "dt": 17, "lp": 17, "cap": 12, "acc": 14, "location": "Delhi, India", "origin": "Single family office of Nitin Shakdher, founder of Green capital", "evidence": "Family office investing across multiple sectors. Invests in debt, private equity, venture capital, real estate sectors.", "dm": "Nitin Shakdher (Founder, CEO & CIO)", "firstName": "Nitin", "email": "nitin@thegreencapital.net", "emailLabel": "nitin@thegreencapital.net", "phone": "", "linkedin": "https://www.linkedin.com/in/nitin-shakdher-56372b2", "linkedinLabel": "https://www.linkedin.com/in/nitin-shakdher-56372b2", "hook": "Ei(x)'s SEBI Category I AIF offers Green Capital group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 99, "tier": "Tier 3 (50-64)", "name": "ISV Holdings", "score": 60, "dt": 17, "lp": 17, "cap": 12, "acc": 14, "location": "Hyderabad, India", "origin": "Single family office", "evidence": "Single family office. It provides investment opportunities in tech and ventures.", "dm": "Vamsi Krishna Yeluri (Founder)", "firstName": "Vamsi", "email": "vamsi@isvholdings.com", "emailLabel": "vamsi@isvholdings.com", "phone": "", "linkedin": "https://linkedin.com/in/vamsiyeluri", "linkedinLabel": "https://linkedin.com/in/vamsiyeluri", "hook": "Ei(x)'s SEBI Category I AIF offers ISV Holdings structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 100, "tier": "Tier 3 (50-64)", "name": "Asia Titans", "score": 60, "dt": 17, "lp": 17, "cap": 12, "acc": 14, "location": "Delhi, India", "origin": "Family office focused on real estate, venture capital, and private equity sectors", "evidence": "Single Family Offices > SFOs", "dm": "Dhruv Suri (Co-Founder, CIO & Principal)", "firstName": "Dhruv", "email": "sdhruv@asiatitans.com", "emailLabel": "sdhruv@asiatitans.com", "phone": "", "linkedin": "https://linkedin.com/in/sdhruv", "linkedinLabel": "https://linkedin.com/in/sdhruv", "hook": "Ei(x)'s SEBI Category I AIF offers Asia Titans structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 101, "tier": "Tier 3 (50-64)", "name": "Amladi Family Office", "score": 56, "dt": 21, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office of Vinod Amladi, Founder at Amladi Family Office", "evidence": "Single-family office focused on multiple sectors. It aims investment analysis with a focus on debt and equity mutual funds.", "dm": "Vinod Amladi (Founder)", "firstName": "Vinod", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/vinodamladi", "linkedinLabel": "https://www.linkedin.com/in/vinodamladi", "hook": "Ei(x)'s SEBI Category I AIF offers Amladi Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 102, "tier": "Tier 3 (50-64)", "name": "Bardia Family Office", "score": 56, "dt": 21, "lp": 13, "cap": 12, "acc": 10, "location": "Delhi, India", "origin": "Single family office", "evidence": "Single family office. It manages and deploys private capital across diversified asset classes, with a strong focus on real‑estate‑linked and private‑equity‑styl...", "dm": "Sandeep Bardia (Managing Director)", "firstName": "Sandeep", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/bardiasandeep", "linkedinLabel": "https://www.linkedin.com/in/bardiasandeep", "hook": "Ei(x)'s SEBI Category I AIF offers Bardia Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 103, "tier": "Tier 3 (50-64)", "name": "Polsky family", "score": 56, "dt": 17, "lp": 17, "cap": 12, "acc": 10, "location": "India", "origin": "Single family office", "evidence": "Single family office. It seeks to invest in early seed stages of companies focusing on tech, media, telecom and media industry.", "dm": "Jon Taiber (Co-Founder & Managing Partner)", "firstName": "Jon", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/jon-taiber-6958568", "linkedinLabel": "https://linkedin.com/in/jon-taiber-6958568", "hook": "Ei(x)'s SEBI Category I AIF offers Polsky family structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 104, "tier": "Tier 3 (50-64)", "name": "Haldiramsfamilyoffice", "score": 56, "dt": 17, "lp": 17, "cap": 12, "acc": 10, "location": "Nagpur, India", "origin": "Family office investing in multiple sectors", "evidence": "Family office investing in multiple sectors. It is venture capital investment firm. It provides investments in sectors such as applications, business support se...", "dm": "Shivkishan Agrawal (Co-Founder)", "firstName": "Shivkishan", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/shivkishan-agrawal", "linkedinLabel": "https://linkedin.com/in/shivkishan-agrawal", "hook": "Ei(x)'s SEBI Category I AIF offers Haldiramsfamilyoffice structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 105, "tier": "Tier 3 (50-64)", "name": "Deepika Padukone Family Office", "score": 56, "dt": 17, "lp": 17, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Venture capital and single family office focused on consumer brand", "evidence": "", "dm": "Deepika Padukone (Co-Founder)", "firstName": "Deepika", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/deepika-padukone-798a44256", "linkedinLabel": "https://linkedin.com/in/deepika-padukone-798a44256", "hook": "Ei(x)'s SEBI Category I AIF offers Deepika Padukone Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 106, "tier": "Tier 3 (50-64)", "name": "Kulin Kothari Family Office", "score": 56, "dt": 17, "lp": 17, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office", "evidence": "Single family office. It manages private capital for a high‑net‑worth family, focussing on targeted equity and venture‑style investments, primarily in the e‑com...", "dm": "Kulin Kothari (Founder)", "firstName": "Kulin", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/dr-kulin-kothari-a45482ba", "linkedinLabel": "https://linkedin.com/in/dr-kulin-kothari-a45482ba", "hook": "Ei(x)'s SEBI Category I AIF offers Kulin Kothari Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 107, "tier": "Tier 3 (50-64)", "name": "Hiraco Ventures", "score": 56, "dt": 13, "lp": 17, "cap": 12, "acc": 14, "location": "India", "origin": "Single family office of Kavit Sutariya, founder of Hiraco Ventures", "evidence": "Hiraco Ventures is a part of the Hiraco India Pvt Ltd, led by the Sutaria family. It is sector agnostic and prefers to invest in companies in the early growth s...", "dm": "Kavit Sutariya (Founder)", "firstName": "Kavit", "email": "kavit@hiracoindia.com", "emailLabel": "kavit@hiracoindia.com", "phone": "", "linkedin": "https://linkedin.com/in/kavitsutariya", "linkedinLabel": "https://linkedin.com/in/kavitsutariya", "hook": "Ei(x)'s SEBI Category I AIF offers Hiraco Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 108, "tier": "Tier 3 (50-64)", "name": "Raru Group", "score": 56, "dt": 13, "lp": 17, "cap": 12, "acc": 14, "location": "Ahmedabad, India", "origin": "Single family office focused on multiple industries", "evidence": "Single family office and investment advisory firm. It specializes in creating long-term value by aligning financial strategies with clients' goals, focusing on ...", "dm": "Raghav Lahoti (CEO & Director)", "firstName": "Raghav", "email": "raghav@rarugroup.com", "emailLabel": "raghav@rarugroup.com", "phone": "+91-9227540042", "linkedin": "https://linkedin.com/in/raghav-lahoti-a7379a1a4", "linkedinLabel": "https://linkedin.com/in/raghav-lahoti-a7379a1a4", "hook": "Ei(x)'s SEBI Category I AIF offers Raru Group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 109, "tier": "Tier 3 (50-64)", "name": "Richmount Ventures", "score": 56, "dt": 13, "lp": 17, "cap": 12, "acc": 14, "location": "Hyderabad, India", "origin": "Single family office of Kartekeya Myadam, founder of Richmount Ventures", "evidence": "Single Family Offices > SFOs", "dm": "Kartekeya Myadam (Founder, Chief Investment Officer & Director)", "firstName": "Kartekeya", "email": "kartekeya@richmount.co", "emailLabel": "kartekeya@richmount.co", "phone": "+91-4040664301", "linkedin": "https://linkedin.com/in/kartekeya-myadam-2640ab67", "linkedinLabel": "https://linkedin.com/in/kartekeya-myadam-2640ab67", "hook": "Ei(x)'s SEBI Category I AIF offers Richmount Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 110, "tier": "Tier 3 (50-64)", "name": "Gulia Ventures", "score": 56, "dt": 13, "lp": 17, "cap": 12, "acc": 14, "location": "Jaipur, India", "origin": "Single family office of  Parikshit Singh, Chairman of Hal Clyde Denison Limited (HCDL) and the founder of Gulia Ventures LLP.", "evidence": "Private investment vehicle and single-family office. It invests in public markets, private equity, and real estate.", "dm": "Parikshit Singh (Founder)", "firstName": "Parikshit", "email": "parikshit@gulia.in", "emailLabel": "parikshit@gulia.in", "phone": "", "linkedin": "https://linkedin.com/in/08559462", "linkedinLabel": "https://linkedin.com/in/08559462", "hook": "Ei(x)'s SEBI Category I AIF offers Gulia Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 111, "tier": "Tier 3 (50-64)", "name": "SKG Family Office", "score": 54, "dt": 13, "lp": 13, "cap": 14, "acc": 14, "location": "Delhi, India", "origin": "Single family office of Sanjay Krishna Goyal, founder of SKG family office pvt ltd", "evidence": "Private family office focused on enhancing financial wealth and positive impact. Company mission is to enhance the family's financial wealth and positively impa...", "dm": "Akanksha Singh (Executive Assistant to Founder)", "firstName": "Akanksha", "email": "akanksha@skgfamilyoffice.com", "emailLabel": "akanksha@skgfamilyoffice.com", "phone": "", "linkedin": "https://www.linkedin.com/in/akanksha-singh-84b45511", "linkedinLabel": "https://www.linkedin.com/in/akanksha-singh-84b45511", "hook": "Ei(x)'s SEBI Category I AIF offers SKG Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 112, "tier": "Tier 3 (50-64)", "name": "AJA Capital", "score": 54, "dt": 13, "lp": 13, "cap": 14, "acc": 14, "location": "Indore, India", "origin": "Single family office providing investment management services", "evidence": "Single family office providing investment management services. It primarily operates as a single family office after the sale of Azad Jain and Associates. It lo...", "dm": "Avy Yu (Managing Director)", "firstName": "Avy", "email": "avy.yu@aja.capital", "emailLabel": "avy.yu@aja.capital", "phone": "", "linkedin": "https://www.linkedin.com/in/avy-yu-0a617925b", "linkedinLabel": "https://www.linkedin.com/in/avy-yu-0a617925b", "hook": "Ei(x)'s SEBI Category I AIF offers AJA Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 113, "tier": "Tier 3 (50-64)", "name": "Hero Family Office", "score": 52, "dt": 17, "lp": 17, "cap": 12, "acc": 6, "location": "India", "origin": "Family office of Hero Motocorp", "evidence": "Family office of Hero Motocorp. It is investment firm which seeks to acquire minority stakes and invest in companies as private equity and venture capital.", "dm": "Rob Versloot (CEO)", "firstName": "Rob", "email": "rob.versloot@bicworld.com", "emailLabel": "rob.versloot@bicworld.com", "phone": "", "linkedin": "https://linkedin.com/in/robversloot", "linkedinLabel": "https://linkedin.com/in/robversloot", "hook": "Ei(x)'s SEBI Category I AIF offers Hero Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 114, "tier": "Tier 3 (50-64)", "name": "Sacheti Family Office", "score": 52, "dt": 17, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Provider of multi family office services", "evidence": "Single Family Offices > SFOs", "dm": "Siddhartha Padam Sacheti (Founder & CEO)", "firstName": "Siddhartha", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/mrsacheti", "linkedinLabel": "https://www.linkedin.com/in/mrsacheti", "hook": "Ei(x)'s SEBI Category I AIF offers Sacheti Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 115, "tier": "Tier 3 (50-64)", "name": "Viansh Ventures", "score": 52, "dt": 13, "lp": 17, "cap": 12, "acc": 10, "location": "Bengaluru, India", "origin": "Single family office", "evidence": "Single family office. It blend family leadership with professional expertise. It prioritise nurturing potential ideas throughout their capital requirement journ...", "dm": "Yash Poddar (Co-Founder & CIO)", "firstName": "Yash", "email": "anjali.poddar@vianshventures.com", "emailLabel": "anjali.poddar@vianshventures.com", "phone": "", "linkedin": "https://www.linkedin.com/in/yash-poddar-", "linkedinLabel": "https://www.linkedin.com/in/yash-poddar-", "hook": "Ei(x)'s SEBI Category I AIF offers Viansh Ventures structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 116, "tier": "Tier 3 (50-64)", "name": "House of Anita Dongre family office", "score": 52, "dt": 13, "lp": 17, "cap": 12, "acc": 10, "location": "India", "origin": "Single family office of House of Anita Dongre", "evidence": "Single family office of House of Anita Dongre. It manages and deploys investment wealth for the promoters of the House of Anita Dongre with a focus on diversifi...", "dm": "Meena Sehra (Co-Founder)", "firstName": "Meena", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/meena-sehra-b7146b167", "linkedinLabel": "https://linkedin.com/in/meena-sehra-b7146b167", "hook": "Ei(x)'s SEBI Category I AIF offers House of Anita Dongre family office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 117, "tier": "Tier 3 (50-64)", "name": "Madhuram Papers Family Office", "score": 52, "dt": 13, "lp": 17, "cap": 12, "acc": 10, "location": "India", "origin": "Family office of Madhuram Papers", "evidence": "Family office of Madhuram Papers. It manages and deploys the family’s wealth from the core paper‑and‑packaging business into a diversified portfolio of early‑st...", "dm": "Yash Bhatia (Co-Founder & Managing Director)", "firstName": "Yash", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/yash-bhatia-12a1964b", "linkedinLabel": "https://linkedin.com/in/yash-bhatia-12a1964b", "hook": "Ei(x)'s SEBI Category I AIF offers Madhuram Papers Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 118, "tier": "Tier 3 (50-64)", "name": "BVC Ventures Family Office", "score": 52, "dt": 13, "lp": 17, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office", "evidence": "Single family office. It manages private capital and deploys it as a patient. It manages wealth, assets of HNWIs.", "dm": "Bhavik Chinai (Group CEO)", "firstName": "Bhavik", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/bhavikchinai", "linkedinLabel": "https://linkedin.com/in/bhavikchinai", "hook": "Ei(x)'s SEBI Category I AIF offers BVC Ventures Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 119, "tier": "Tier 3 (50-64)", "name": "Dipika Menon Family Office", "score": 52, "dt": 13, "lp": 13, "cap": 12, "acc": 14, "location": "Bengaluru, India", "origin": "Single family office of Dipika Menon, co founder of Blursday", "evidence": "Single Family Offices > SFOs", "dm": "Dipika Menon (Founder)", "firstName": "Dipika", "email": "dipika@intelense.ca", "emailLabel": "dipika@intelense.ca", "phone": "", "linkedin": "https://linkedin.com/in/dipika-menon-482345166", "linkedinLabel": "https://linkedin.com/in/dipika-menon-482345166", "hook": "Ei(x)'s SEBI Category I AIF offers Dipika Menon Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 120, "tier": "Tier 3 (50-64)", "name": "Indvest Group", "score": 52, "dt": 13, "lp": 13, "cap": 12, "acc": 14, "location": "Mumbai, India", "origin": "Single family office", "evidence": "Single family office. It focuses on investing its own capital. It targets high-quality businesses.", "dm": "Darshan Deora (Managing Director)", "firstName": "Darshan", "email": "darshan@indvestgroup.com", "emailLabel": "darshan@indvestgroup.com", "phone": "+91-2222881152", "linkedin": "https://linkedin.com/in/darshan-deora-4529bb11", "linkedinLabel": "https://linkedin.com/in/darshan-deora-4529bb11", "hook": "Ei(x)'s SEBI Category I AIF offers Indvest Group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 121, "tier": "Tier 3 (50-64)", "name": "Amba Holdings", "score": 52, "dt": 13, "lp": 13, "cap": 12, "acc": 14, "location": "Delhi, India", "origin": "Single family office focused on multiple industries", "evidence": "Single Family Offices > SFOs", "dm": "Ankush Vijaykumar Mehta (Designated Partner)", "firstName": "Ankush", "email": "ankush@ambaholdings.com", "emailLabel": "ankush@ambaholdings.com", "phone": "+91-9650905808", "linkedin": "https://www.linkedin.com/in/ankush-mehta-27603211", "linkedinLabel": "https://www.linkedin.com/in/ankush-mehta-27603211", "hook": "Ei(x)'s SEBI Category I AIF offers Amba Holdings structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 122, "tier": "Tier 3 (50-64)", "name": "Prahas Capital", "score": 52, "dt": 13, "lp": 13, "cap": 12, "acc": 14, "location": "Mumbai, India", "origin": "Family office", "evidence": "Family office. It focus on long-term equity investing in India, leveraging our expertise to grow and sustain our family's legacy over generations. It identify h...", "dm": "Sachin Jain (Founder)", "firstName": "Sachin", "email": "sachin.jain@prahascapital.com", "emailLabel": "sachin.jain@prahascapital.com", "phone": "", "linkedin": "https://linkedin.com/in/sachin-jain-8168734", "linkedinLabel": "https://linkedin.com/in/sachin-jain-8168734", "hook": "Ei(x)'s SEBI Category I AIF offers Prahas Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 123, "tier": "Tier 3 (50-64)", "name": "Fortress Group", "score": 50, "dt": 13, "lp": 13, "cap": 12, "acc": 12, "location": "Mumbai, India", "origin": "Single family office of Sameer Koticha, founder  & promoter of ASK Group", "evidence": "Single Family Offices > SFOs", "dm": "Monik Sameer Koticha (Managing Director)", "firstName": "Monik", "email": "monik@fortress.in", "emailLabel": "monik@fortress.in", "phone": "+91-2266830000", "linkedin": "https://linkedin.com/in/shalin-koticha-628122104", "linkedinLabel": "https://linkedin.com/in/shalin-koticha-628122104", "hook": "Ei(x)'s SEBI Category I AIF offers Fortress Group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 124, "tier": "Tier 3 (50-64)", "name": "Shivanssh", "score": 50, "dt": 13, "lp": 13, "cap": 12, "acc": 12, "location": "Bengaluru, India", "origin": "Single family office of Vikas Poddar family", "evidence": "Single Family Offices > SFOs", "dm": "Vikas Poddar (Founder)", "firstName": "Vikas", "email": "vikas.poddar@shivansshllp.com", "emailLabel": "vikas.poddar@shivansshllp.com", "phone": "", "linkedin": "https://linkedin.com/in/niraj-kataruka-1a95b422a", "linkedinLabel": "https://linkedin.com/in/niraj-kataruka-1a95b422a", "hook": "Ei(x)'s SEBI Category I AIF offers Shivanssh structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 125, "tier": "Tier 3 (50-64)", "name": "Wahedna", "score": 50, "dt": 13, "lp": 13, "cap": 12, "acc": 12, "location": "Tortola / London / Dubai / Mumbai / New York City, India", "origin": "Single family office of Wahedna family", "evidence": "Private Equity Funds > Captive Funds > Single Family Offices, | Single Family Offices > SFOs", "dm": "Junaid Wahedna (Founder & CEO)", "firstName": "Junaid", "email": "junaid@wahedna.com", "emailLabel": "junaid@wahedna.com", "phone": "", "linkedin": "", "linkedinLabel": "", "hook": "Ei(x)'s SEBI Category I AIF offers Wahedna structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 126, "tier": "Below 50", "name": "MS Dhoni Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Family office firm", "evidence": "Family office firm. It focuses its investment across multiple sectors.", "dm": "Mahendra Singh Dhoni (Founder)", "firstName": "Mahendra", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/mahendra-singh-dhoni-%E2%9C%85-b01609257", "linkedinLabel": "https://linkedin.com/in/mahendra-singh-dhoni-%E2%9C%85-b01609257", "hook": "Ei(x)'s SEBI Category I AIF offers MS Dhoni Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 127, "tier": "Below 50", "name": "Aureus Investment", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Delhi, India", "origin": "Family office of Sunjay Kapur", "evidence": "Family office of Sunjay Kapur. It is a privately held entity that manages a variety of assets and investments.", "dm": "Priya Sachdev (Director)", "firstName": "Priya", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/sachdevpriya", "linkedinLabel": "https://linkedin.com/in/sachdevpriya", "hook": "Ei(x)'s SEBI Category I AIF offers Aureus Investment structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 128, "tier": "Below 50", "name": "Deepak Bhagnani Family", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Family office of Deepak Bhagnani", "evidence": "Family office of Deepak Bhagnani. It is an angel investor.", "dm": "Deepak Bhagnani (Director)", "firstName": "Deepak", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/deepak-bhagnani-family-office-03543750", "linkedinLabel": "https://www.linkedin.com/in/deepak-bhagnani-family-office-03543750", "hook": "Ei(x)'s SEBI Category I AIF offers Deepak Bhagnani Family structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 129, "tier": "Below 50", "name": "Gupta Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Agra, India", "origin": "Single family office of Gupta family", "evidence": "Single Family Offices > SFOs", "dm": "Chetan Gupta (Designated Partner)", "firstName": "Chetan", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/chetan-gupta-ba3ba876", "linkedinLabel": "https://www.linkedin.com/in/chetan-gupta-ba3ba876", "hook": "Ei(x)'s SEBI Category I AIF offers Gupta Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 130, "tier": "Below 50", "name": "VM Salgaocar Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Vasco da Gama, India", "origin": "Single family office of Salgaocar family", "evidence": "Single family office. It provides investment opportunities and portfolios management solutions.", "dm": "Shiv Salgaocar Salgaocar (Managing Director)", "firstName": "Shiv", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/shiv-salgaocar-6a308a9", "linkedinLabel": "https://www.linkedin.com/in/shiv-salgaocar-6a308a9", "hook": "Ei(x)'s SEBI Category I AIF offers VM Salgaocar Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 131, "tier": "Below 50", "name": "Umesh Sanghvi Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office of Umesh Sanghvi, Managing Director at Chemet", "evidence": "Single Family Offices > SFOs", "dm": "Umesh Sanghvi (Founder)", "firstName": "Umesh", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/umesh-sanghvi-96a3075", "linkedinLabel": "https://linkedin.com/in/umesh-sanghvi-96a3075", "hook": "Ei(x)'s SEBI Category I AIF offers Umesh Sanghvi Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 132, "tier": "Below 50", "name": "Amitabh Bachchan family office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office of Amitabh Bachchan, founder of Amitabh Bachchan Corporation or AB CORP", "evidence": "Family office of Amitabh Bachchan. It seeks to invest in equity and acquire minor stakes.", "dm": "Amitabh Bachchan (Founder)", "firstName": "Amitabh", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/amitabh-bachchan-06767a23", "linkedinLabel": "https://linkedin.com/in/amitabh-bachchan-06767a23", "hook": "Ei(x)'s SEBI Category I AIF offers Amitabh Bachchan family office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 133, "tier": "Below 50", "name": "Bright Star Investments", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office of Damani family", "evidence": "Private equity firm focused on multiple sectors. It provides growth capital, operational insights, and strategic guidance to create value for portfolio companie...", "dm": "Radhakishan Damani (Director)", "firstName": "Radhakishan", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/radhakishan-damani-6b7423b0", "linkedinLabel": "https://www.linkedin.com/in/radhakishan-damani-6b7423b0", "hook": "Ei(x)'s SEBI Category I AIF offers Bright Star Investments structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 134, "tier": "Below 50", "name": "Gala Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Bengaluru, India", "origin": "Family office investing across multiple sectors", "evidence": "Family office investing across multiple sectors. Mainly focused on making equity and debt investments. It seek to add strategic value in building and growing pr...", "dm": "Anand Gala (Founder & Managing Partner)", "firstName": "Anand", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://www.linkedin.com/in/anand-gala-6b09863", "linkedinLabel": "https://www.linkedin.com/in/anand-gala-6b09863", "hook": "Ei(x)'s SEBI Category I AIF offers Gala Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 135, "tier": "Below 50", "name": "Chokhani Family Office", "score": 48, "dt": 13, "lp": 13, "cap": 12, "acc": 10, "location": "Mumbai, India", "origin": "Single family office of Chokhani family", "evidence": "Single family office of Chokhani family. It manages and allocates private capital for a diversified business‑owning family.", "dm": "Anil Chokhani (Founder & Partner)", "firstName": "Anil", "email": "", "emailLabel": "", "phone": "", "linkedin": "https://linkedin.com/in/anil-chokhani-46384b177", "linkedinLabel": "https://linkedin.com/in/anil-chokhani-46384b177", "hook": "Ei(x)'s SEBI Category I AIF offers Chokhani Family Office structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 136, "tier": "Below 50", "name": "Eraya Capital", "score": 48, "dt": 13, "lp": 13, "cap": 14, "acc": 8, "location": "Delhi, India", "origin": "Single family office", "evidence": "Single family office. It invests proprietary capital across a diverse range of asset classes and financial instruments. It back innovation-led, future-facing bu...", "dm": "Karam Chand Thapar (ex-Co-Founder)", "firstName": "Karam", "email": "", "emailLabel": "", "phone": "+91-1140058000", "linkedin": "", "linkedinLabel": "", "hook": "Ei(x)'s SEBI Category I AIF offers Eraya Capital structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}, {"rank": 137, "tier": "Below 50", "name": "Gupta Investments Group", "score": 46, "dt": 13, "lp": 13, "cap": 12, "acc": 8, "location": "Bakersfield / Gurugram, India", "origin": "Single family office of Gupta family, founders of Gupta Investment Group", "evidence": "Single Family Offices > SFOs", "dm": "Ramesh Gupta (Chairman)", "firstName": "Ramesh", "email": "", "emailLabel": "", "phone": "+1-6612205199", "linkedin": "", "linkedinLabel": "", "hook": "Ei(x)'s SEBI Category I AIF offers Gupta Investments Group structured Seed-to-Pre-Series A exposure to India's highest-conviction AI, robotics, semiconductor, and biotech startups."}];
+
+const STORAGE_KEY = "eix_lp_outreach_v1";
+const STATUSES = ["To Contact", "Sent", "Follow-Up Due", "Replied", "Meeting Booked", "Passed"];
+
+let state = loadState();
+let currentView = "daily";
+let currentDayIdx = 0;
+let activeProspectRank = null;
+let activeTemplateMode = "email";
+
+function defaultStartDate() {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        startDate: parsed.startDate || defaultStartDate(),
+        perDay: parsed.perDay || 5,
+        weekdaysOnly: parsed.weekdaysOnly !== undefined ? parsed.weekdaysOnly : true,
+        senderName: parsed.senderName || "Ramesh",
+        senderTitle: parsed.senderTitle || "Ei(x) — Exponential Integration Venture Capital",
+        senderContact: parsed.senderContact || "investorrelations@exiv.vc",
+        records: parsed.records || {}
+      };
+    }
+  } catch (e) {}
+  return {
+    startDate: defaultStartDate(),
+    perDay: 5,
+    weekdaysOnly: true,
+    senderName: "Ramesh",
+    senderTitle: "Ei(x) — Exponential Integration Venture Capital",
+    senderContact: "investorrelations@exiv.vc",
+    records: {}
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function getRecord(rank) {
+  return state.records[rank] || { status: "To Contact", actualDate: "", actualDay: "", channel: "", notes: "" };
+}
+
+function formatDateFull(dateObj) {
+  return dateObj.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+}
+
+function formatDateShort(dateObj) {
+  return dateObj.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+}
+
+function computeScheduleDates(totalDays) {
+  const parts = state.startDate.split("-").map(Number);
+  const d = new Date(parts[0], parts[1] - 1, parts[2]);
+  const dates = [];
+  while (dates.length < totalDays) {
+    const dow = d.getDay();
+    if (!state.weekdaysOnly || (dow !== 0 && dow !== 6)) {
+      dates.push(new Date(d.getTime()));
+    }
+    d.setDate(d.getDate() + 1);
+  }
+  return dates;
+}
+
+function getTotalDays() {
+  return Math.ceil(PROSPECTS.length / state.perDay);
+}
+
+function getScheduleForRank(rank) {
+  const dayIdx = Math.floor((rank - 1) / state.perDay);
+  const dates = computeScheduleDates(dayIdx + 1);
+  return { dayNum: dayIdx + 1, dateObj: dates[dayIdx] };
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function updateKPIs() {
+  const totalDays = getTotalDays();
+  const startIdx = currentDayIdx * state.perDay;
+  const daySlice = PROSPECTS.slice(startIdx, startIdx + state.perDay);
+  const dayDone = daySlice.filter(p => getRecord(p.rank).status !== "To Contact").length;
+  const dayTarget = daySlice.length;
+
+  document.getElementById("kpiDayQuota").textContent = `${dayDone} / ${dayTarget}`;
+  const pct = dayTarget ? Math.round((dayDone / dayTarget) * 100) : 0;
+  const bar = document.getElementById("kpiDayBar");
+  bar.style.width = `${pct}%`;
+  bar.classList.toggle("done", dayDone >= dayTarget && dayTarget > 0);
+
+  let sent = 0, positive = 0, followup = 0, tier1Done = 0;
+  const tier1Total = PROSPECTS.filter(p => p.tier.startsWith("Tier 1")).length;
+
+  PROSPECTS.forEach(p => {
+    const rec = getRecord(p.rank);
+    if (rec.status !== "To Contact" && rec.status !== "Passed") sent++;
+    if (rec.status === "Replied" || rec.status === "Meeting Booked") positive++;
+    if (rec.status === "Follow-Up Due") followup++;
+    if (p.tier.startsWith("Tier 1") && rec.status !== "To Contact") tier1Done++;
+  });
+
+  document.getElementById("kpiSent").textContent = sent;
+  document.getElementById("kpiSentSub").textContent = `of ${PROSPECTS.length} qualified FOs`;
+  document.getElementById("kpiPositive").textContent = positive;
+  document.getElementById("kpiReplyRate").textContent = sent ? `${Math.round((positive / sent) * 100)}% response rate` : "0% response rate";
+  document.getElementById("kpiFollowup").textContent = followup;
+  document.getElementById("kpiTier1").textContent = `${tier1Done} / ${tier1Total}`;
+}
+
+function renderDayPicker() {
+  const totalDays = getTotalDays();
+  const dates = computeScheduleDates(totalDays);
+  const picker = document.getElementById("dayPicker");
+  picker.innerHTML = "";
+  for (let i = 0; i < totalDays; i++) {
+    const startR = i * state.perDay + 1;
+    const endR = Math.min((i + 1) * state.perDay, PROSPECTS.length);
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Day ${i + 1} (${formatDateShort(dates[i])}) — #${startR}–${endR}`;
+    if (i === currentDayIdx) opt.selected = true;
+    picker.appendChild(opt);
+  }
+}
+
+function statusClass(status) {
+  if (status === "Sent") return "status-sent";
+  if (status === "Follow-Up Due") return "status-followup";
+  if (status === "Replied") return "status-replied";
+  if (status === "Meeting Booked") return "status-meeting";
+  if (status === "Passed") return "status-passed";
+  return "";
+}
+
+function tierClass(tier) {
+  if (tier.startsWith("Tier 1")) return "tier-1";
+  if (tier.startsWith("Tier 2")) return "tier-2";
+  return "tier-3";
+}
+
+function renderDaily() {
+  const totalDays = getTotalDays();
+  if (currentDayIdx >= totalDays) currentDayIdx = totalDays - 1;
+  if (currentDayIdx < 0) currentDayIdx = 0;
+
+  const dates = computeScheduleDates(totalDays);
+  const dayDate = dates[currentDayIdx];
+  const startIdx = currentDayIdx * state.perDay;
+  const slice = PROSPECTS.slice(startIdx, startIdx + state.perDay);
+
+  document.getElementById("dayHeading").textContent = `Day ${currentDayIdx + 1} — ${formatDateFull(dayDate)}`;
+  document.getElementById("daySubheading").textContent = `Target Batch: Ranks #${startIdx + 1}–#${startIdx + slice.length} (${slice.length} Family Offices scheduled)`;
+  renderDayPicker();
+
+  const container = document.getElementById("dailyCards");
+  container.innerHTML = slice.map(p => {
+    const rec = getRecord(p.rank);
+    const statusOpts = STATUSES.map(s => `<option value="${s}" ${rec.status === s ? "selected" : ""}>${s}</option>`).join("");
+    const stamp = rec.actualDate ? `<span class="log-stamp">✓ Logged ${rec.actualDay}, ${rec.actualDate}${rec.channel ? " via " + rec.channel : ""}</span>` : "";
+
+    return `
+      <div class="card ${statusClass(rec.status)}">
+        <div class="card-top">
+          <div class="card-title-row">
+            <span class="rank-badge">#${p.rank}</span>
+            <span class="fo-name">${escapeHtml(p.name)}</span>
+            <span class="score-pill">${p.score}/100</span>
+            <span class="tier-pill ${tierClass(p.tier)}">${escapeHtml(p.tier)}</span>
+            <span style="color:var(--muted);font-size:12.5px;">📍 ${escapeHtml(p.location)}</span>
+          </div>
+          ${stamp}
+        </div>
+
+        <div class="card-meta">
+          <div class="meta-block">
+            <strong>Primary Decision-Maker &amp; Wealth Origin</strong>
+            <div style="font-weight:600;color:var(--ink);margin-bottom:3px;">${escapeHtml(p.dm)}</div>
+            <div style="color:var(--ink-2);font-size:12.5px;">${escapeHtml(p.origin)}</div>
+          </div>
+          <div class="meta-block">
+            <strong>Evidence of AIF / Deep-Tech Fit (DT:${p.dt}/35 • LP:${p.lp}/30 • Cap:${p.cap}/20 • Acc:${p.acc}/15)</strong>
+            <div style="color:var(--ink-2);font-size:12.5px;">${escapeHtml(p.evidence)}</div>
+          </div>
+        </div>
+
+        <div class="hook-box">
+          <strong>Ei(x) Outreach Hook:</strong> ${escapeHtml(p.hook)}
+        </div>
+
+        <div class="card-footer">
+          <div class="contact-chips">
+            ${p.email ? `<a class="chip" href="mailto:${encodeURIComponent(p.email)}">✉ ${escapeHtml(p.emailLabel)}</a>` : `<span class="chip" style="color:var(--muted);">No direct email</span>`}
+            ${p.linkedin ? `<a class="chip" href="${escapeHtml(p.linkedin)}" target="_blank">in LinkedIn Profile</a>` : ""}
+            ${p.phone ? `<span class="chip">📞 ${escapeHtml(p.phone)}</span>` : ""}
+          </div>
+          <div class="card-controls">
+            <button class="btn btn-primary btn-sm" onclick="openComposeModal(${p.rank})">✉ Ei(x) Template</button>
+            <select class="status-select" onchange="setStatus(${p.rank}, this.value)">${statusOpts}</select>
+          </div>
+        </div>
+
+        <input class="notes-inline" type="text" placeholder="Add call/email notes, warm intro path, or follow-up date..." value="${escapeAttr(rec.notes)}" onchange="setNotes(${p.rank}, this.value)" />
+      </div>
+    `;
+  }).join("");
+
+  updateKPIs();
+}
+
+function renderAllTable() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const tierF = document.getElementById("tierFilter").value;
+  const statusF = document.getElementById("statusFilter").value;
+  const chanF = document.getElementById("channelFilter").value;
+  const totalDays = getTotalDays();
+  const dates = computeScheduleDates(totalDays);
+
+  const filtered = PROSPECTS.filter(p => {
+    const rec = getRecord(p.rank);
+    if (tierF !== "all" && p.tier !== tierF) return false;
+    if (statusF !== "all" && rec.status !== statusF) return false;
+    if (chanF === "email" && !p.email) return false;
+    if (chanF === "linkedin" && p.email) return false;
+    if (q) {
+      const hay = `${p.name} ${p.dm} ${p.location} ${p.origin} ${p.evidence} ${p.email}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById("allTableBody");
+  tbody.innerHTML = filtered.map(p => {
+    const rec = getRecord(p.rank);
+    const dayIdx = Math.floor((p.rank - 1) / state.perDay);
+    const statusOpts = STATUSES.map(s => `<option value="${s}" ${rec.status === s ? "selected" : ""}>${s}</option>`).join("");
+    return `
+      <tr>
+        <td style="white-space:nowrap;">
+          <div style="font-weight:600;">Day ${dayIdx + 1}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${formatDateShort(dates[dayIdx])}</div>
+        </td>
+        <td>
+          <div style="font-weight:600;">#${p.rank} ${escapeHtml(p.name)}</div>
+          <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(p.location)} • ${escapeHtml(p.tier)}</div>
+        </td>
+        <td><span class="score-pill">${p.score}</span></td>
+        <td>${escapeHtml(p.dm)}</td>
+        <td style="font-size:12px;">
+          ${p.email ? `<div>✉ ${escapeHtml(p.email)}</div>` : ""}
+          ${p.linkedin ? `<div><a href="${escapeHtml(p.linkedin)}" target="_blank">in LinkedIn</a></div>` : ""}
+          ${p.phone ? `<div>📞 ${escapeHtml(p.phone)}</div>` : ""}
+        </td>
+        <td><select class="status-select" onchange="setStatus(${p.rank}, this.value)">${statusOpts}</select></td>
+        <td><button class="btn btn-sm btn-primary" onclick="openComposeModal(${p.rank})">Template</button></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderLog() {
+  const logged = PROSPECTS
+    .map(p => ({ p, rec: getRecord(p.rank) }))
+    .filter(x => x.rec.status !== "To Contact" || x.rec.notes);
+
+  const tbody = document.getElementById("logTableBody");
+  if (!logged.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:32px;">No outreach logged yet. Mark a prospect as Sent from today's 5-target queue to start your activity log.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = logged.map(({ p, rec }) => `
+    <tr>
+      <td style="white-space:nowrap;">${rec.actualDate ? `${escapeHtml(rec.actualDay)}, ${escapeHtml(rec.actualDate)}` : "—"}</td>
+      <td><strong>#${p.rank} ${escapeHtml(p.name)}</strong></td>
+      <td>${escapeHtml(p.dm)}</td>
+      <td>${escapeHtml(rec.channel || (p.email ? "Email" : "LinkedIn"))}</td>
+      <td><strong>${escapeHtml(rec.status)}</strong></td>
+      <td>${escapeHtml(rec.notes || "")}</td>
+    </tr>
+  `).join("");
+}
+
+function setStatus(rank, status, channelOverride) {
+  const rec = getRecord(rank);
+  rec.status = status;
+  if (status !== "To Contact" && !rec.actualDate) {
+    const now = new Date();
+    rec.actualDate = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    rec.actualDay = now.toLocaleDateString("en-IN", { weekday: "short" });
+  }
+  if (channelOverride) rec.channel = channelOverride;
+  state.records[rank] = rec;
+  saveState();
+  updateKPIs();
+  if (currentView === "daily") renderDaily();
+  if (currentView === "all") renderAllTable();
+  if (currentView === "log") renderLog();
+  showToast(`Updated #${rank} → ${status}`);
+}
+
+function setNotes(rank, notes) {
+  const rec = getRecord(rank);
+  rec.notes = notes;
+  state.records[rank] = rec;
+  saveState();
+}
+
+function buildTemplates(p) {
+  const fn = p.firstName || "there";
+  const sig = `${state.senderName}\n${state.senderTitle}\n${state.senderContact}`;
+  return {
+    email: {
+      subject: `Ei(x) Venture Capital (SEBI Cat I Deep-Tech AIF) × ${p.name}`,
+      body: `Dear ${fn},\n\nI hope you are doing well.\n\nI am reaching out from Ei(x) (Exponential Integration Venture Capital), a SEBI-registered Category I AIF investing from Seed to Pre-Series A in Indian deep-tech startups across semiconductors, AI, robotics, aerospace, defense, and biotech.\n\n${p.hook}\n\nWe are currently engaging select Indian family offices and institutional LPs as we build our LP partner base. I would love to share our brief fund deck and set up a 15-minute introductory call next week at your convenience.\n\nWarm regards,\n${sig}`
+    },
+    linkedin: {
+      subject: "",
+      body: `Hi ${fn}, I lead LP partnerships at Ei(x) Venture Capital (SEBI Cat I AIF backing Seed–Pre-Series A Indian deep-tech across AI, robotics, semiconductors, aerospace & biotech). ${p.hook} Would love to connect and share our brief fund overview.`
+    },
+    followup: {
+      subject: `Re: Ei(x) Venture Capital (SEBI Cat I Deep-Tech AIF) × ${p.name}`,
+      body: `Dear ${fn},\n\nJust floating this to the top of your inbox in case it slipped through.\n\nWe are seeing extraordinary early-stage founder quality across Indian robotics, semiconductors, defense-tech, and AI at Ei(x), and would welcome 15 minutes to share our thesis and current pipeline with ${p.name}.\n\nWould later this week or early next week work for a brief call?\n\nBest regards,\n${sig}`
+    }
+  };
+}
+
+function openComposeModal(rank) {
+  activeProspectRank = rank;
+  const p = PROSPECTS.find(x => x.rank === rank);
+  document.getElementById("modalTitle").textContent = `#${p.rank} ${p.name} — Ei(x) Outreach Template`;
+  document.getElementById("modalSubtitle").textContent = `${p.dm} • ${p.location} • Fit Score: ${p.score}/100`;
+
+  const liBtn = document.getElementById("modalLiBtn");
+  if (p.linkedin) { liBtn.href = p.linkedin; liBtn.classList.remove("hidden"); }
+  else { liBtn.classList.add("hidden"); }
+
+  setTemplateMode(p.email ? "email" : "linkedin");
+  document.getElementById("composeModal").classList.add("open");
+}
+
+function closeComposeModal() {
+  document.getElementById("composeModal").classList.remove("open");
+}
+
+function setTemplateMode(mode) {
+  activeTemplateMode = mode;
+  ["email", "linkedin", "followup"].forEach(m => {
+    document.getElementById("tpl" + m.charAt(0).toUpperCase() + m.slice(1)).classList.toggle("active", m === mode);
+  });
+  const p = PROSPECTS.find(x => x.rank === activeProspectRank);
+  const tpls = buildTemplates(p);
+  const cur = tpls[mode];
+  document.getElementById("subjectWrap").classList.toggle("hidden", mode === "linkedin");
+  document.getElementById("tplSubject").value = cur.subject;
+  document.getElementById("tplBody").value = cur.body;
+
+  const mailBtn = document.getElementById("mailtoBtn");
+  if (p.email && mode !== "linkedin") {
+    mailBtn.href = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(cur.subject)}&body=${encodeURIComponent(cur.body)}`;
+    mailBtn.classList.remove("hidden");
+  } else {
+    mailBtn.classList.add("hidden");
+  }
+}
+
+function copyTemplate() {
+  const subj = document.getElementById("tplSubject").value;
+  const body = document.getElementById("tplBody").value;
+  const txt = activeTemplateMode === "linkedin" ? body : `Subject: ${subj}\n\n${body}`;
+  navigator.clipboard.writeText(txt).then(() => showToast("Copied Ei(x) template to clipboard"));
+}
+
+function markSentFromModal() {
+  const chan = activeTemplateMode === "linkedin" ? "LinkedIn" : "Email";
+  setStatus(activeProspectRank, "Sent", chan);
+  closeComposeModal();
+}
+
+function openSenderModal() {
+  document.getElementById("senderNameInput").value = state.senderName;
+  document.getElementById("senderTitleInput").value = state.senderTitle;
+  document.getElementById("senderContactInput").value = state.senderContact;
+  document.getElementById("senderModal").classList.add("open");
+}
+
+function closeSenderModal() {
+  document.getElementById("senderModal").classList.remove("open");
+}
+
+function saveSenderSettings() {
+  state.senderName = document.getElementById("senderNameInput").value.trim() || "Ramesh";
+  state.senderTitle = document.getElementById("senderTitleInput").value.trim() || "Ei(x) Venture Capital";
+  state.senderContact = document.getElementById("senderContactInput").value.trim();
+  saveState();
+  closeSenderModal();
+  showToast("Sender signature saved");
+}
+
+function switchView(view) {
+  currentView = view;
+  ["daily", "all", "log"].forEach(v => {
+    document.getElementById("tab" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("active", v === view);
+    document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle("hidden", v !== view);
+  });
+  if (view === "daily") renderDaily();
+  if (view === "all") renderAllTable();
+  if (view === "log") renderLog();
+}
+
+function changeDay(delta) {
+  const totalDays = getTotalDays();
+  currentDayIdx = Math.max(0, Math.min(totalDays - 1, currentDayIdx + delta));
+  renderDaily();
+}
+
+function selectDay(idx) {
+  currentDayIdx = idx;
+  renderDaily();
+}
+
+function goToTodayDay() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dates = computeScheduleDates(getTotalDays());
+  let match = 0;
+  for (let i = 0; i < dates.length; i++) {
+    const d = new Date(dates[i]); d.setHours(0, 0, 0, 0);
+    if (d <= today) match = i;
+  }
+  currentDayIdx = match;
+  renderDaily();
+}
+
+function updateScheduleSettings() {
+  state.startDate = document.getElementById("startDateInput").value || defaultStartDate();
+  state.perDay = parseInt(document.getElementById("perDayInput").value, 10) || 5;
+  state.weekdaysOnly = document.getElementById("weekdaysOnlyInput").checked;
+  saveState();
+  renderDaily();
+  if (currentView === "all") renderAllTable();
+}
+
+function exportCSV() {
+  const dates = computeScheduleDates(getTotalDays());
+  const headers = ["Scheduled Day", "Scheduled Date", "Rank", "Tier", "Family Office", "Score", "Decision-Maker", "Email", "Phone", "LinkedIn", "Status", "Actual Outreach Day", "Actual Outreach Date", "Channel", "Notes"];
+  const lines = [headers.join(",")];
+  PROSPECTS.forEach(p => {
+    const rec = getRecord(p.rank);
+    const dayIdx = Math.floor((p.rank - 1) / state.perDay);
+    const vals = [
+      `Day ${dayIdx + 1}`, formatDateShort(dates[dayIdx]), p.rank, p.tier, p.name, p.score,
+      p.dm, p.email, p.phone, p.linkedin, rec.status, rec.actualDay, rec.actualDate, rec.channel, rec.notes
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`);
+    lines.push(vals.join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Ei(x)_LP_Outreach_Progress_${defaultStartDate()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Exported progress CSV");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}
+
+// Init
+(function init() {
+  document.getElementById("liveTodayBadge").textContent = "Today: " + formatDateFull(new Date());
+  document.getElementById("startDateInput").value = state.startDate;
+  document.getElementById("perDayInput").value = String(state.perDay);
+  document.getElementById("weekdaysOnlyInput").checked = state.weekdaysOnly;
+  goToTodayDay();
+})();
+</script>
+</body>
+</html>
