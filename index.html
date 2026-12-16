@@ -1378,7 +1378,7 @@ function buildTemplates(p) {
 
   return {
     email: {
-      subject: `Ei(x) Robotics Landscape + active deep-tech pipeline — ${p.name}`,
+      subject: `Active Deal Pipeline — Ei(x) × ${p.name}`,
       body: `Dear ${fn},\n\nMost Indian family offices we speak with want early exposure to foundational deep-tech, but the strongest IP-led teams rarely surface through standard VC networks.\n\nAt Ei(x) Venture Capital (SEBI-registered Category I AIF, Seed to Pre-Series A), we back frontier IP-led founders across India's engineering hubs and global deep-tech corridors. To give you a concrete sense of what we are seeing right now, two opportunities in our active pipeline:\n\n${pipelineBullets}\n\n${p.hook}\n\nRather than sending a cold pitch deck, I'd like to share our Ei(x) Robotics Investment Landscape note first in case it's useful for your team:\n${roboticsLink}\n\nIf this aligns with how ${p.name} is thinking about deep-tech, I'd be glad to send over our brief Ei(x) Fund I Teaser or set up a short 15-minute conversation next week.\n\nWarm regards,\n${sig}`
     },
     linkedin: {
@@ -1386,7 +1386,7 @@ function buildTemplates(p) {
       body: `Hi ${fn}, I'm with Ei(x) Venture Capital (SEBI Cat I deep-tech AIF backing Seed–Pre-Series A IP across India's engineering hubs & global corridors — active pipeline includes Coimbatore medical neuro-robotics & California AI cancer drug discovery). ${p.hook} Happy to share our Robotics Investment Landscape (${roboticsLink}) and Fund I teaser.`
     },
     followup: {
-      subject: `Re: Ei(x) Robotics Landscape + active deep-tech pipeline — ${p.name}`,
+      subject: `Re: Active Deal Pipeline — Ei(x) × ${p.name}`,
       body: `Dear ${fn},\n\nFloating this back up in case it got buried.\n\nSharing our Ei(x) Robotics Investment Landscape note again in case helpful for your team at ${p.name}:\n${roboticsLink}\n\nBetween frontier teams emerging out of Indian engineering hubs (like Coimbatore medical neuro-robotics) and global bio-AI opportunities (like California AI cancer drug discovery), we are seeing unusually strong Seed–Pre-Series A entry points right now.\n\nHappy to send over our brief Ei(x) Fund I Teaser or connect for 15 minutes next week — would that be of interest?\n\nBest regards,\n${sig}`
     }
   };
