@@ -1365,18 +1365,29 @@ function setNotes(rank, notes) {
 function buildTemplates(p) {
   const fn = p.firstName || "there";
   const sig = `${state.senderName}\n${state.senderTitle}\n${state.senderContact}`;
+  const roboticsLink = "https://www.papermark.com/view/cmxpr0fhe000xl508w3l2fm9c";
+  const profileText = `${p.origin || ""} ${p.evidence || ""} ${p.hook || ""}`.toLowerCase();
+  const isBioFocused = /\b(pharma|biotech|life.?sciences?|healthcare|health|medical|hospital|diagnostics|oncology|bio)\b/.test(profileText);
+
+  const neuroBullet = "• Medical Neuroscience Robotics (Coimbatore): A precision neuro-robotics team emerging out of Coimbatore's engineering and medtech ecosystem with global clinical applicability.";
+  const cancerBullet = "• AI Cancer Drug Discovery (California): A California-based AI-native oncology platform compressing preclinical discovery timelines for global pharma licensing and M&A pathways.";
+
+  const pipelineBullets = isBioFocused
+    ? `${cancerBullet}\n${neuroBullet}`
+    : `${neuroBullet}\n${cancerBullet}`;
+
   return {
     email: {
-      subject: `Ei(x) Venture Capital (SEBI Cat I Deep-Tech AIF) × ${p.name}`,
-      body: `Dear ${fn},\n\nI hope you are doing well.\n\nI am reaching out from Ei(x) (Exponential Integration Venture Capital), a SEBI-registered Category I AIF investing from Seed to Pre-Series A in Indian deep-tech startups across semiconductors, AI, robotics, aerospace, defense, and biotech.\n\n${p.hook}\n\nWe are currently engaging select Indian family offices and institutional LPs as we build our LP partner base. I would love to share our brief fund deck and set up a 15-minute introductory call next week at your convenience.\n\nWarm regards,\n${sig}`
+      subject: `Ei(x) Robotics Landscape + active deep-tech pipeline — ${p.name}`,
+      body: `Dear ${fn},\n\nMost Indian family offices we speak with want early exposure to foundational deep-tech, but the strongest IP-led teams rarely surface through standard VC networks.\n\nAt Ei(x) Venture Capital (SEBI-registered Category I AIF, Seed to Pre-Series A), we back frontier IP-led founders across India's engineering hubs and global deep-tech corridors. To give you a concrete sense of what we are seeing right now, two opportunities in our active pipeline:\n\n${pipelineBullets}\n\n${p.hook}\n\nRather than sending a cold pitch deck, I'd like to share our Ei(x) Robotics Investment Landscape note first in case it's useful for your team:\n${roboticsLink}\n\nIf this aligns with how ${p.name} is thinking about deep-tech, I'd be glad to send over our brief Ei(x) Fund I Teaser or set up a short 15-minute conversation next week.\n\nWarm regards,\n${sig}`
     },
     linkedin: {
       subject: "",
-      body: `Hi ${fn}, I lead LP partnerships at Ei(x) Venture Capital (SEBI Cat I AIF backing Seed–Pre-Series A Indian deep-tech across AI, robotics, semiconductors, aerospace & biotech). ${p.hook} Would love to connect and share our brief fund overview.`
+      body: `Hi ${fn}, I'm with Ei(x) Venture Capital (SEBI Cat I deep-tech AIF backing Seed–Pre-Series A IP across India's engineering hubs & global corridors — active pipeline includes Coimbatore medical neuro-robotics & California AI cancer drug discovery). ${p.hook} Happy to share our Robotics Investment Landscape (${roboticsLink}) and Fund I teaser.`
     },
     followup: {
-      subject: `Re: Ei(x) Venture Capital (SEBI Cat I Deep-Tech AIF) × ${p.name}`,
-      body: `Dear ${fn},\n\nJust floating this to the top of your inbox in case it slipped through.\n\nWe are seeing extraordinary early-stage founder quality across Indian robotics, semiconductors, defense-tech, and AI at Ei(x), and would welcome 15 minutes to share our thesis and current pipeline with ${p.name}.\n\nWould later this week or early next week work for a brief call?\n\nBest regards,\n${sig}`
+      subject: `Re: Ei(x) Robotics Landscape + active deep-tech pipeline — ${p.name}`,
+      body: `Dear ${fn},\n\nFloating this back up in case it got buried.\n\nSharing our Ei(x) Robotics Investment Landscape note again in case helpful for your team at ${p.name}:\n${roboticsLink}\n\nBetween frontier teams emerging out of Indian engineering hubs (like Coimbatore medical neuro-robotics) and global bio-AI opportunities (like California AI cancer drug discovery), we are seeing unusually strong Seed–Pre-Series A entry points right now.\n\nHappy to send over our brief Ei(x) Fund I Teaser or connect for 15 minutes next week — would that be of interest?\n\nBest regards,\n${sig}`
     }
   };
 }
